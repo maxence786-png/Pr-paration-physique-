@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   build-apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Récupérer le projet
         uses: actions/checkout@v4
@@ -21,7 +21,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Installer Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+      - name: Installer les composants Android nécessaires
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Installer les dépendances
         run: npm install --no-audit --no-fund
       - name: Préparer les fichiers de l'application
