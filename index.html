@@ -31,7 +31,8 @@ function normalize(x){let d=emptyDB();d.exercises=(Array.isArray(x.exercises)?x.
 let db=loadDB(),draft=[];
 function uid(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(16).slice(2)}
 function saveDB(){try{localStorage.setItem(NEWKEY,JSON.stringify(db));renderAll()}catch(e){alert('Espace de stockage insuffisant. Exporte tes données puis supprime les médias volumineux ou anciennes données.');}}
-function safeUrl(s=''){try{let u=new URL(String(s));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}\nfunction esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(s=''){try{let u=new URL(String(s));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function go(p){document.querySelectorAll('main section').forEach(x=>x.classList.add('hide'));document.getElementById(p).classList.remove('hide');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));renderAll();window.scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function renderAll(){renderHome();renderExercises();renderPicker();renderDraft();renderProgram();renderHistory();renderResources();updateEstimate()}
