@@ -115,5 +115,5 @@ function exportExercisesCsv(){let cols=['name','cat','goal','muscle','gear','lev
 function clearAll(){if(!confirm('Effacer définitivement toutes les données locales de cette application ? Exporte une sauvegarde avant de continuer.'))return;db=emptyDB();localStorage.removeItem(KEY);saveDB()}
 function initDate(){let d=document.getElementById('sDate');if(d)d.value=new Date().toISOString().slice(0,10);let p=document.getElementById('programFrom');if(p)p.value='';let ps=document.getElementById('pStart');if(ps)ps.value=new Date().toISOString().slice(0,10);resetTimer()}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(()=>{document.getElementById('offlineStatus').textContent='Le service hors connexion est installé. Ouvre au moins une fois l’application avec une connexion pour mettre les fichiers en cache.'}).catch(()=>{document.getElementById('offlineStatus').textContent='Le mode hors connexion n’a pas pu être activé dans ce navigateur.'});else document.getElementById('offlineStatus').textContent='Le mode hors connexion nécessite une adresse HTTPS (GitHub Pages convient).';
-initDate();formatChanged();renderAll();renderDraft();
+refreshAIKeyStatus();initDate();formatChanged();renderAll();renderDraft();
 </script></body></html>
