@@ -32,10 +32,6 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
-      - name: Conserver la signature de développement stable
-        run: |
-          mkdir -p "$HOME/.android"
-          base64 --decode .github/android-debug.keystore.b64 > "$HOME/.android/debug.keystore"
       - name: Construire l'APK
         run: |
           cd android
@@ -52,7 +48,7 @@ jobs:
           body: |
             APK Android personnel de Prépa Physique Studio.
             Installer le fichier Prepa-Physique.apk sur un appareil Android.
-            La signature de développement stable permet les mises à jour sans désinstaller l'application.
+            Il s'agit d'une version de développement Android.
           files: Prepa-Physique.apk
           make_latest: true
         env:
