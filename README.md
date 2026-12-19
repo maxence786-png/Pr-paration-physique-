@@ -45,3 +45,16 @@ L'analyse IA nécessite une clé API OpenAI, une connexion Internet et un compte
 
 ## Contrôles qualité
 Le workflow GitHub Actions exécute les contrôles statiques : syntaxe JavaScript intégrée, cohérence des identifiants HTML, manifeste PWA et présence du service worker. Cela ne remplace pas un test manuel sur les navigateurs et appareils cibles.
+
+
+## Service IA sécurisé (Cloudflare Worker)
+
+L'application GitHub Pages est statique : elle ne doit jamais contenir une clé API OpenAI. Le fichier `worker.js` fourni à la racine sert de relais sécurisé.
+
+1. Créer un compte Cloudflare et ouvrir **Workers & Pages**.
+2. Créer un Worker, puis copier le contenu de `worker.js` dans son éditeur et déployer.
+3. Dans les paramètres du Worker, ajouter un secret nommé `OPENAI_API_KEY` contenant la clé API du projet OpenAI. Ne jamais coller cette clé dans l'application ou dans GitHub.
+4. Configurer une règle Cloudflare de limitation de requêtes sur l'adresse du Worker et définir un plafond de dépenses/alertes sur le projet API OpenAI. L'autorisation CORS limite les appels depuis les navigateurs d'autres origines, mais ne constitue pas une authentification.
+5. Copier l'adresse HTTPS du Worker dans l'onglet Imports de l'application et l'enregistrer.
+
+Le Worker n'est pas déployé automatiquement par GitHub Pages : cette étape Cloudflare est nécessaire une seule fois. L'application conserve uniquement l'adresse du Worker sur l'appareil.
