@@ -2,7 +2,7 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
-## Version 1.0
+## Version 1.1
 
 ### Bibliothèque et séances
 - Banque d'exercices avec objectifs, groupes musculaires, matériel, niveau, durée, répétitions, respiration, description, erreurs, variantes et ressource.
@@ -23,8 +23,12 @@ Application web progressive (PWA) de préparation physique, pensée pour smartph
 - Chronomètre d'intervalles travail/repos avec tours, pause et réinitialisation.
 
 ### Imports, sauvegardes et fonctionnement
-- Import CSV, JSON et texte avec aperçu et validation avant ajout.
-- Détection simple des doublons par nom.
+- Import intelligent de PDF, photos et vidéos via l'API OpenAI Responses.
+- Extraction de plusieurs exercices par support et préremplissage des champs.
+- Analyse vidéo par échantillonnage de 3 à 8 images représentatives (sans transcription audio).
+- Révision et modification des fiches, indicateur de confiance, provenance et détection de doublons avant validation.
+- Clé API enregistrée dans le stockage local du navigateur, hors sauvegarde JSON.
+- Import CSV, JSON et texte conservé comme fonction secondaire.
 - Référencement de ressources web.
 - Export JSON complet, restauration par remplacement ou fusion (exercices, séances, ressources, performances et plans), export CSV des exercices.
 - PWA et cache hors connexion ; les données restent stockées dans le navigateur.
@@ -37,7 +41,7 @@ Dans Settings > Pages, choisir Deploy from a branch, branche `main`, dossier `/(
 Pas de compte obligatoire, pas de serveur applicatif et pas de synchronisation automatique. Les données sont stockées localement dans le navigateur. Pour changer d'appareil ou de navigateur, exporter puis restaurer la sauvegarde JSON. Ne pas effacer les données du navigateur sans sauvegarde.
 
 ## Limites connues
-L'import est une aide au préremplissage, pas une extraction IA garantie. Les PDF complexes, photos, OCR, extraction automatique des vidéos et analyse du contenu des URL ne sont pas pris en charge dans cette version. Les analyses de volume ne comptabilisent que les mesures complètes charge × répétitions × séries. Le chronomètre nécessite de garder la page ouverte ; le navigateur mobile peut ralentir les minuteries en arrière-plan. Les propositions de séances doivent être vérifiées et adaptées par l'utilisateur.
+L'analyse IA nécessite une clé API OpenAI, une connexion Internet et un compte API facturé. Les fichiers sélectionnés sont envoyés à OpenAI. La clé est stockée dans le localStorage de l'appareil : elle n'est pas protégée contre une personne ayant accès au navigateur et ne doit pas être utilisée sur un appareil partagé. Les vidéos sont analysées à partir d'images échantillonnées ; l'audio n'est pas transcrit. Les médias d'origine ne sont pas conservés dans la bibliothèque. Vérifier systématiquement les fiches générées par IA avant utilisation. Les analyses de volume ne comptabilisent que les mesures complètes charge × répétitions × séries. Le chronomètre nécessite de garder la page ouverte ; le navigateur mobile peut ralentir les minuteries en arrière-plan. Les propositions de séances doivent être vérifiées et adaptées par l'utilisateur.
 
 ## Contrôles qualité
 Le workflow GitHub Actions exécute les contrôles statiques : syntaxe JavaScript intégrée, cohérence des identifiants HTML, manifeste PWA et présence du service worker. Cela ne remplace pas un test manuel sur les navigateurs et appareils cibles.
