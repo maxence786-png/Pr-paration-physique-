@@ -2,7 +2,7 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
-## Version 1.1
+## Version 1.2
 
 ### Bibliothèque et séances
 - Banque d'exercices avec objectifs, groupes musculaires, matériel, niveau, durée, répétitions, respiration, description, erreurs, variantes et ressource.
@@ -23,11 +23,11 @@ Application web progressive (PWA) de préparation physique, pensée pour smartph
 - Chronomètre d'intervalles travail/repos avec tours, pause et réinitialisation.
 
 ### Imports, sauvegardes et fonctionnement
-- Import intelligent de PDF, photos et vidéos via l'API OpenAI Responses.
+- Import intelligent de PDF, photos et vidéos via l'API Gemini.
 - Extraction de plusieurs exercices par support et préremplissage des champs.
 - Analyse vidéo par échantillonnage de 3 à 8 images représentatives (sans transcription audio).
 - Révision et modification des fiches, indicateur de confiance, provenance et détection de doublons avant validation.
-- Clé API enregistrée dans le stockage local du navigateur, hors sauvegarde JSON.
+- Clé API Gemini enregistrée dans le stockage local du navigateur, hors sauvegarde JSON.
 - Import CSV, JSON et texte conservé comme fonction secondaire.
 - Référencement de ressources web.
 - Export JSON complet, restauration par remplacement ou fusion (exercices, séances, ressources, performances et plans), export CSV des exercices.
@@ -38,23 +38,20 @@ Application web progressive (PWA) de préparation physique, pensée pour smartph
 Dans Settings > Pages, choisir Deploy from a branch, branche `main`, dossier `/(root)`.
 
 ## Données et confidentialité
-Hors analyse IA, aucun compte ni serveur applicatif n'est nécessaire : les données de l'application restent stockées localement dans le navigateur, sans synchronisation automatique. L'analyse IA est une option qui nécessite le service Cloudflare Worker décrit ci-dessous. Pour changer d'appareil ou de navigateur, exporter puis restaurer la sauvegarde JSON. Ne pas effacer les données du navigateur sans sauvegarde.
+Hors analyse IA, aucun compte ni serveur applicatif n'est nécessaire : les données de l'application restent stockées localement dans le navigateur, sans synchronisation automatique. L'analyse IA est une option qui nécessite une clé API Gemini personnelle et une connexion Internet. Pour changer d'appareil ou de navigateur, exporter puis restaurer la sauvegarde JSON. Ne pas effacer les données du navigateur sans sauvegarde.
 
 ## Limites connues
-L'analyse IA nécessite une clé API OpenAI, une connexion Internet et un compte API facturé. Les fichiers sélectionnés sont envoyés à OpenAI. La clé est stockée dans le localStorage de l'appareil : elle n'est pas protégée contre une personne ayant accès au navigateur et ne doit pas être utilisée sur un appareil partagé. Les vidéos sont analysées à partir d'images échantillonnées ; l'audio n'est pas transcrit. Les médias d'origine ne sont pas conservés dans la bibliothèque. Vérifier systématiquement les fiches générées par IA avant utilisation. Les analyses de volume ne comptabilisent que les mesures complètes charge × répétitions × séries. Le chronomètre nécessite de garder la page ouverte ; le navigateur mobile peut ralentir les minuteries en arrière-plan. Les propositions de séances doivent être vérifiées et adaptées par l'utilisateur.
+L'analyse IA nécessite une clé API Google AI Studio, une connexion Internet et le respect des quotas et conditions tarifaires Google. Les fichiers sélectionnés sont envoyés directement à l'API Gemini depuis le navigateur. La clé est stockée dans le localStorage de l'appareil : elle n'est pas protégée contre une personne ayant accès au navigateur et ne doit pas être utilisée sur un appareil partagé. Restreins la clé à l'API Gemini et, si possible, aux sites autorisés correspondant à ton application. Ne partage jamais une capture d'écran contenant la clé. Les vidéos sont analysées à partir d'images échantillonnées ; l'audio n'est pas transcrit. Les médias d'origine ne sont pas conservés dans la bibliothèque. Vérifier systématiquement les fiches générées par IA avant utilisation. Les analyses de volume ne comptabilisent que les mesures complètes charge × répétitions × séries. Le chronomètre nécessite de garder la page ouverte ; le navigateur mobile peut ralentir les minuteries en arrière-plan. Les propositions de séances doivent être vérifiées et adaptées par l'utilisateur.
 
 ## Contrôles qualité
 Le workflow GitHub Actions exécute les contrôles statiques : syntaxe JavaScript intégrée, cohérence des identifiants HTML, manifeste PWA et présence du service worker. Cela ne remplace pas un test manuel sur les navigateurs et appareils cibles.
 
 
-## Service IA sécurisé (Cloudflare Worker)
+## Connexion Gemini
 
-L'application GitHub Pages est statique : elle ne doit jamais contenir une clé API OpenAI. Le fichier `worker.js` fourni à la racine sert de relais sécurisé.
+1. Ouvrir [Google AI Studio](https://aistudio.google.com/apikey) et créer une clé API Gemini.
+2. Dans l'application, onglet **Imports**, coller la clé dans **Connexion à Gemini** puis l'enregistrer.
+3. Utiliser **Tester la connexion** avant le premier import.
+4. La clé reste dans le stockage local de ce navigateur et n'est jamais incluse dans les sauvegardes JSON ni dans le dépôt GitHub.
 
-1. Créer un compte Cloudflare et ouvrir **Workers & Pages**.
-2. Créer un Worker, puis copier le contenu de `worker.js` dans son éditeur et déployer.
-3. Dans les paramètres du Worker, ajouter un secret nommé `OPENAI_API_KEY` contenant la clé API du projet OpenAI. Ne jamais coller cette clé dans l'application ou dans GitHub.
-4. Configurer une règle Cloudflare de limitation de requêtes sur l'adresse du Worker et définir un plafond de dépenses/alertes sur le projet API OpenAI. L'autorisation CORS limite les appels depuis les navigateurs d'autres origines, mais ne constitue pas une authentification.
-5. Copier l'adresse HTTPS du Worker dans l'onglet Imports de l'application et l'enregistrer.
-
-Le Worker n'est pas déployé automatiquement par GitHub Pages : cette étape Cloudflare est nécessaire une seule fois. L'application conserve uniquement l'adresse du Worker sur l'appareil.
+L'application appelle directement l'API Gemini depuis le navigateur : aucun Worker, serveur ou hébergeur supplémentaire n'est requis. La clé est néanmoins visible par toute personne ayant accès au navigateur et les fichiers envoyés sont traités par Google selon les conditions de l'API Gemini.
