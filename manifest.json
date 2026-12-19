@@ -1,0 +1,11 @@
+{
+  "name": "Prépa Physique Studio",
+  "short_name": "Prépa Physique",
+  "description": "Bibliothèque d'exercices et programmation de préparation physique.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#111827"
+}
