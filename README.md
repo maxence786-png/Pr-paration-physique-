@@ -2,7 +2,14 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
-## Version 1.2
+## Version 1.3 – première étape du mode EPS
+
+### Mode pédagogique EPS (première étape)
+- Espace de préparation d'activités pédagogiques, avec organisation par classe ou par activité.
+- Sélection des exercices autorisés depuis la bibliothèque personnelle et possibilité d'imposer certains exercices.
+- Paramètres de quotas cardio, jambes, abdominaux et haut du corps, nombre minimal/maximal d'exercices, matériel, format et minutage.
+- Aperçu du parcours élève et vérification indicative des quotas.
+- Les configurations EPS sont actuellement enregistrées localement sur l'appareil enseignant. La publication synchronisée vers les tablettes élèves nécessite encore le raccordement à un espace de partage ou à un service de données commun ; elle n'est pas encore active.
 
 ### Bibliothèque et séances
 - Banque d'exercices avec objectifs, groupes musculaires, matériel, niveau, durée, répétitions, respiration, description, erreurs, variantes et ressource.
