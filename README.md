@@ -2,6 +2,14 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
+## Version 1.5 – préparation de la publication centralisée EPS
+
+### Registre central GitHub (socle technique)
+- Ajout de `data/eps-published.json`, registre public versionné destiné à recevoir les classes, activités et cours publiés par l'enseignant.
+- Structure initiale : numéro de schéma, numéro de révision, date de publication, classes, activités et cours.
+- Cette première étape prépare la synchronisation par lecture depuis les tablettes ; elle ne publie pas encore les données créées dans l'interface et ne doit pas être présentée comme une synchronisation active.
+- La prochaine étape consiste à ajouter l'interface de gestion des classes, la publication sécurisée depuis l'espace enseignant et la récupération du registre par code de classe.
+
 ## Version 1.4 – partage des activités EPS par lien
 
 ### Mode pédagogique EPS (première étape)
