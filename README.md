@@ -2,14 +2,17 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
-## Version 1.3 – première étape du mode EPS
+## Version 1.4 – partage des activités EPS par lien
 
 ### Mode pédagogique EPS (première étape)
 - Espace de préparation d'activités pédagogiques, avec organisation par classe ou par activité.
 - Sélection des exercices autorisés depuis la bibliothèque personnelle et possibilité d'imposer certains exercices.
 - Paramètres de quotas cardio, jambes, abdominaux et haut du corps, nombre minimal/maximal d'exercices, matériel, format et minutage.
-- Aperçu du parcours élève et vérification indicative des quotas.
-- Les configurations EPS sont actuellement enregistrées localement sur l'appareil enseignant. La publication synchronisée vers les tablettes élèves nécessite encore le raccordement à un espace de partage ou à un service de données commun ; elle n'est pas encore active.
+- Partage d'une activité et de ses exercices sous forme de lien autonome : les données de l'activité sont intégrées au lien, sans fichier à importer ni compte élève.
+- Ouverture directe du parcours élève depuis le lien, avec affichage limité à l'activité distribuée.
+- Vérification de la sélection, prise en compte des exercices imposés et export JSON de la production de l'élève.
+- Le lien peut être distribué dans Apple Classroom ou Schoolwork. Ces outils servent à transmettre le lien ; ils ne synchronisent pas la bibliothèque et ne centralisent pas automatiquement les productions.
+- Les configurations originales restent enregistrées localement sur l'appareil enseignant. Toute modification d'une activité nécessite de générer et redistribuer un nouveau lien.
 
 ### Bibliothèque et séances
 - Banque d'exercices avec objectifs, groupes musculaires, matériel, niveau, durée, répétitions, respiration, description, erreurs, variantes et ressource.
@@ -57,7 +60,7 @@ Le workflow GitHub Actions exécute les contrôles statiques : syntaxe JavaScrip
 ## Connexion Gemini
 
 1. Ouvrir [Google AI Studio](https://aistudio.google.com/apikey) et créer une clé API Gemini.
-2. Dans l'application, onglet **Imports**, coller la clé dans **Connexion à Gemini** puis l'enregistrer.
+2. Dans l'application, ouvrir **⚙️ Clé API IA**, coller la clé et l'enregistrer.
 3. Utiliser **Tester la connexion** avant le premier import.
 4. La clé reste dans le stockage local de ce navigateur et n'est jamais incluse dans les sauvegardes JSON ni dans le dépôt GitHub.
 
