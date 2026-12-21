@@ -10,6 +10,15 @@ Application exclusivement web progressive (PWA), pensée pour smartphone Android
 - Les élèves peuvent accéder aux activités par classe ou directement par activité.
 - Le registre publié sur GitHub est public : aucune donnée personnelle d’élève ne doit y être intégrée.
 
+## Version 2.7 – intégration EPS de la souplesse
+
+- L'enseignant peut activer séparément la mobilité dynamique et les étirements statiques pour l'échauffement et pour le corps de séance.
+- Les exercices de souplesse restent facultatifs : ils ne sont proposés aux élèves que si l'option correspondante est activée et si leur phase est définie.
+- Ajout du type d'activité « Souplesse & mobilité » pour identifier les séances dédiées.
+- Les aperçus élèves locaux et les activités publiées affichent désormais une illustration ou un schéma simplifié, le nom, la famille de mouvement et les consignes.
+- Le constructeur de séances autonomes permet de filtrer la sélection entre mobilité dynamique et étirements statiques.
+- Les activités déjà enregistrées sans réglages de souplesse conservent leur comportement antérieur. Les nouvelles options sont incluses dans les données publiées.
+
 ## Version 2.6 – socle Souplesse & Étirements
 
 - Ajout d'un espace dédié à la souplesse, séparant **mobilité dynamique** et **étirements statiques**.
