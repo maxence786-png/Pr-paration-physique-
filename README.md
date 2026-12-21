@@ -176,3 +176,36 @@ Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressais
 - Nouveau filtre par objectif dans la bibliothèque, en complément des filtres par zone, niveau, contexte et type de travail.
 - Les cartes affichent l'objectif renseigné pour identifier rapidement les exercices pertinents.
 - Les anciens exercices restent compatibles : l'objectif n'est jamais attribué automatiquement et peut être renseigné lors de la modification d'une fiche.
+
+
+## Versions 3.2 à 4.0 – parcours, suivi, EPS et accès séparés
+
+### V3.2 – parcours de progression personnalisés
+- Création de parcours par objectif et par contexte (Personnel, Wukong, EPS).
+- Organisation manuelle des exercices en quatre étapes : préparation, fondamentaux, intermédiaire et avancé.
+- Lancement chronométré d'une étape depuis le parcours.
+- Les exercices proviennent de la bibliothèque existante ; aucune progression technique n'est inventée automatiquement.
+
+### V3.3 – suivi de la souplesse
+- Enregistrement local des séances de souplesse terminées depuis le chronomètre guidé.
+- Historique avec date, contexte, objectif, exercices et durée écoulée.
+- Indicateurs de séances, temps suivi et objectifs travaillés.
+- Les données sont incluses dans les sauvegardes JSON.
+
+### V3.4 – chronométrage guidé consolidé
+- Conservation de l'alternance gauche/droite pour les exercices bilatéraux.
+- Temps d'exercice et transitions paramétrables, affichage des consignes, de la respiration et des points de vigilance.
+- Le suivi est enregistré à la fin du parcours guidé.
+- Le navigateur peut ralentir un minuteur en arrière-plan : garder l'écran actif pendant la séance.
+
+### V3.5 – validation EPS renforcée
+- Le démarrage du chronomètre élève est conditionné à la validation des contraintes de sélection (minimum/maximum et quotas).
+- Les élèves doivent corriger leur sélection avant de commencer si les règles ne sont pas respectées.
+- Les codes élèves restent pseudonymes ; ne pas inscrire de données personnelles dans les publications publiques.
+
+### V4.0 – séparation des accès
+- Ajout d'une page d'entrée distincte pour les élèves : `eleve.html`, qui ouvre directement l'espace élève.
+- Ajout d'un code enseignant local (haché avant stockage) pour limiter le retour depuis le mode élève vers l'interface enseignant sur le même appareil.
+- Ce verrou est une protection d'interface locale, pas une authentification forte.
+- Le projet reste une PWA statique, sans Firebase ni Supabase ; publications EPS transférées par fichier JSON et productions élèves par fichiers.
+- Migration compatible : les anciennes sauvegardes conservent leurs données. Les parcours et séances de souplesse sont sauvegardés.
