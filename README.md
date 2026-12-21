@@ -2,6 +2,17 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
+## Version 1.5 – publication et synchronisation EPS par GitHub
+
+- Chaque activité EPS peut être associée à une classe et à un code de classe.
+- L'espace enseignant publie les classes et les activités avec leurs fiches d'exercices dans `data/eps-published.json`.
+- Les élèves saisissent leur code pour récupérer les activités de leur classe.
+- La dernière publication est conservée dans le stockage local du navigateur pour consultation hors connexion après une première synchronisation.
+- La publication nécessite un jeton GitHub fine-grained, limité au dépôt `Pr-paration-physique-` avec la permission **Contents: Read and write**. Le jeton est conservé uniquement dans le navigateur de l'appareil enseignant ; ne jamais le configurer sur les tablettes élèves ni sur un appareil partagé.
+- Le code de classe est un mécanisme de sélection, pas une authentification forte : le registre publié est public. Ne publier aucune donnée personnelle d'élève.
+- Les élèves actualisent les activités en ligne en saisissant leur code et en lançant la synchronisation. Les changements ne peuvent être reçus au gymnase sans réseau qu'après une synchronisation préalable.
+- Cette publication est une première version : les programmations de cours datées, les productions élèves centralisées et les mises à jour automatiques en arrière-plan ne sont pas encore prises en charge.
+
 ## Version 1.5 – préparation de la publication centralisée EPS
 
 ### Registre central GitHub (socle technique)
