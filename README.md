@@ -136,3 +136,16 @@ Le workflow GitHub Actions exécute les contrôles statiques : syntaxe JavaScrip
 4. La clé reste dans le stockage local de ce navigateur et n'est jamais incluse dans les sauvegardes JSON ni dans le dépôt GitHub.
 
 L'application appelle directement l'API Gemini depuis le navigateur : aucun Worker, serveur ou hébergeur supplémentaire n'est requis. La clé est néanmoins visible par toute personne ayant accès au navigateur et les fichiers envoyés sont traités par Google selon les conditions de l'API Gemini.
+
+
+## Version 2.8 – chronométrage guidé de la souplesse
+
+- Le chronomètre affiche les consignes d'exécution de la fiche pendant l'exercice.
+- Les consignes de respiration et les points de vigilance sont visibles pendant la pratique lorsqu'ils sont renseignés.
+- Les séquences différencient la **mobilité dynamique** et le **maintien des étirements statiques**.
+- Lorsqu'un exercice est prévu des deux côtés, le parcours affiche clairement le côté gauche puis le côté droit, avec le temps défini pour chaque côté.
+- La phase de repos est présentée comme une transition entre les exercices.
+- La reprise après une pause conserve le parcours guidé au lieu de revenir à un chronomètre générique.
+- Le fonctionnement du chronomètre EPS classique est conservé.
+
+Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressaisie ni migration des exercices n'est nécessaire.
