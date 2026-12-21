@@ -8,8 +8,8 @@
 <section id="eps" class="hide">
 <div id="studentEPSPanel" class="hide"><div class="student-hero"><div class="student-kicker">MON ESPACE DE TRAVAIL</div><h2>Mes activités</h2><p>Retrouve les consignes de ton enseignant, compose ta séance et lance ton entraînement.</p><div class="student-steps"><span>1 · Je choisis</span><span>2 · Je construis</span><span>3 · Je réalise</span></div></div><div class="card"><h3>Récupérer les activités de l’enseignant</h3><p class="muted">L’enseignant te transmet un fichier de publication. Importe-le une fois sur ta tablette ou ton téléphone : tu pourras ensuite retrouver les activités même sans connexion.</p><input id="epsPublicationFile" type="file" accept=".json,application/json" class="hide" onchange="importEPSPublication(event)"><div class="form-actions"><button class="btn primary" onclick="document.getElementById('epsPublicationFile').click()">📥 Importer le fichier des activités</button><button class="btn" onclick="loadLocalEPSPreview()">Voir l’aperçu local</button></div><div id="epsSyncStatus" class="notice warning">Aucune publication importée sur cet appareil.</div></div><div class="card"><h3>Accéder à mon travail</h3><p class="muted">Récupère les activités de ta classe ou ouvre directement une activité. Après une première synchronisation, les contenus restent disponibles hors connexion sur cet appareil.</p>
 <label>Mode d’accès</label><select id="epsRemoteAccessMode" onchange="changeRemoteEPSMode()"><option value="class">Accéder avec mon code de classe</option><option value="activity">Choisir directement une activité</option></select>
-<div id="epsRemoteClassAccess"><label>Code de classe</label><div class="row"><input id="epsLearnerCode" placeholder="Code communiqué par l’enseignant" maxlength="16"><button class="btn primary" onclick="syncEPSClass()">Charger ma classe</button></div></div>
-<div id="epsRemoteActivityAccess" class="hide"><label>Activité publiée</label><div class="row"><select id="epsRemoteActivityChoice" onchange="renderRemoteEPSActivityChoice()"><option value="">Synchronise d’abord les activités</option></select><button class="btn" onclick="syncEPSClass()">Actualiser</button></div></div>
+<div id="epsRemoteClassAccess"><label>Code de classe</label><div class="row"><input id="epsLearnerCode" placeholder="Code communiqué par l’enseignant" maxlength="16"><button class="btn primary" onclick="showImportedEPSClass()">Charger ma classe</button></div></div>
+<div id="epsRemoteActivityAccess" class="hide"><label>Activité publiée</label><div class="row"><select id="epsRemoteActivityChoice" onchange="renderRemoteEPSActivityChoice()"><option value="">Synchronise d’abord les activités</option></select><button class="btn" onclick="showImportedEPSClass()">Actualiser</button></div></div>
 <div id="epsSyncStatus" class="notice warning">Aucune synchronisation effectuée.</div><div id="epsRemoteActivities"></div></div></div><div id="teacherEPSPanel"><div class="row"><div style="flex:2"><h2>Mode pédagogique EPS</h2><p class="muted">Prépare des activités pour tes classes et teste les deux parcours élèves : par classe ou par activité.</p></div><span class="tag">Espace enseignant</span></div>
 <div class="grid">
 <div class="card"><h3>Créer une activité</h3>
@@ -235,6 +235,15 @@ function loadLocalEPSPreview(){
   if(val('epsRemoteAccessMode')==='activity')renderRemoteEPSActivityChoice();
   else if(val('epsLearnerCode')){const code=val('epsLearnerCode').trim().toUpperCase(),cls=payload.classes.find(x=>x.code===code);if(cls)renderRemoteEPSActivities(payload.activities.filter(a=>String(a.classCode).toUpperCase()===code))}
  }catch(e){const status=document.getElementById('epsSyncStatus');if(status)status.textContent='Crée d’abord une activité avec une classe et un code pour afficher l’aperçu.'}
+}
+function showImportedEPSClass(){
+ const code=(val('epsLearnerCode')||'').trim().toUpperCase(),status=document.getElementById('epsSyncStatus');
+ if(!epsRemoteData){if(status)status.textContent='Importe d’abord le fichier transmis par ton enseignant.';return}
+ const cls=(epsRemoteData.classes||[]).find(x=>String(x.code).toUpperCase()===code);
+ if(!cls){if(status)status.textContent='Code inconnu. Vérifie le code communiqué par ton enseignant.';document.getElementById('epsRemoteActivities').innerHTML='';return}
+ const activities=(epsRemoteData.activities||[]).filter(a=>String(a.classCode).toUpperCase()===code);
+ if(status)status.textContent='Activités de '+cls.name+' : '+activities.length+' activité(s). Disponible hors connexion.';
+ renderRemoteEPSActivities(activities);
 }
 function importEPSPublication(event){
  const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();
