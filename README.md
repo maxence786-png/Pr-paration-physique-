@@ -2,18 +2,18 @@
 
 Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
 
-## Version 1.5 – publication et synchronisation EPS par GitHub
+## Version 1.6 – publication EPS sans jeton dans le navigateur
 
 - Chaque activité EPS peut être associée à une classe et à un code de classe.
 - L'espace enseignant publie les classes et les activités avec leurs fiches d'exercices dans `data/eps-published.json`.
 - Les élèves saisissent leur code pour récupérer les activités de leur classe.
 - La dernière publication est conservée dans le stockage local du navigateur pour consultation hors connexion après une première synchronisation.
-- La publication nécessite un jeton GitHub fine-grained, limité au dépôt `Pr-paration-physique-` avec la permission **Contents: Read and write**. Le jeton est conservé uniquement dans le navigateur de l'appareil enseignant ; ne jamais le configurer sur les tablettes élèves ni sur un appareil partagé.
+- L’enseignant exporte le registre `eps-published.json` depuis l’application, puis remplace manuellement `data/eps-published.json` dans le dépôt GitHub. Aucun jeton GitHub n’est demandé ni stocké dans le navigateur.
 - Le code de classe est un mécanisme de sélection, pas une authentification forte : le registre publié est public. Ne publier aucune donnée personnelle d'élève.
 - Les élèves actualisent les activités en ligne en saisissant leur code et en lançant la synchronisation. Les changements ne peuvent être reçus au gymnase sans réseau qu'après une synchronisation préalable.
-- Cette publication est une première version : les programmations de cours datées, les productions élèves centralisées et les mises à jour automatiques en arrière-plan ne sont pas encore prises en charge.
+- Les activités peuvent être datées. À l’export, les activités d’une même classe prévues à la même date sont regroupées dans la liste `lessons` du registre. Les productions élèves ne sont pas centralisées et la synchronisation reste manuelle.
 
-## Version 1.5 – préparation de la publication centralisée EPS
+## Version 1.5 – préparation de la publication centralisée EPS (étape initiale)
 
 ### Registre central GitHub (socle technique)
 - Ajout de `data/eps-published.json`, registre public versionné destiné à recevoir les classes, activités et cours publiés par l'enseignant.
