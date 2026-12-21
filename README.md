@@ -159,3 +159,12 @@ Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressais
 - La recherche prend aussi en compte les erreurs et les variantes.
 - Dans l'espace élève EPS, les consignes, la respiration, les points de vigilance et les variantes disponibles sont visibles dans les détails de l'exercice.
 - Les données existantes restent compatibles : les champs facultatifs non renseignés ne sont pas inventés.
+
+
+## Version 3.0 – bibliothèque de souplesse par zone corporelle
+
+- Ajout d'un champ **zone corporelle principale** dans les fiches d'exercices de souplesse et de mobilité (hanches, épaules, chevilles, dos, ischio-jambiers, adducteurs, quadriceps, mollets, tronc ou corps entier).
+- Filtre dédié par zone dans la bibliothèque, avec la possibilité d'afficher les fiches dont la zone n'est pas encore renseignée.
+- La recherche textuelle prend également en compte la zone corporelle.
+- Les anciennes fiches restent compatibles : aucune zone n'est attribuée automatiquement lorsqu'elle n'est pas connue. La zone peut être renseignée en modifiant la fiche.
+- Le champ de zone est conservé dans les données locales de chaque exercice et n'impose aucune migration destructive.
