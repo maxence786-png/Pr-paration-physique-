@@ -168,3 +168,11 @@ Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressais
 - La recherche textuelle prend également en compte la zone corporelle.
 - Les anciennes fiches restent compatibles : aucune zone n'est attribuée automatiquement lorsqu'elle n'est pas connue. La zone peut être renseignée en modifiant la fiche.
 - Le champ de zone est conservé dans les données locales de chaque exercice et n'impose aucune migration destructive.
+
+
+## Version 3.1 – objectifs de souplesse et de mobilité
+
+- Ajout d'un objectif spécifique facultatif dans les fiches de souplesse : mobilité générale, grand écart facial ou latéral, coups de pied hauts, positions basses, mobilité des épaules ou du dos, récupération et autre objectif.
+- Nouveau filtre par objectif dans la bibliothèque, en complément des filtres par zone, niveau, contexte et type de travail.
+- Les cartes affichent l'objectif renseigné pour identifier rapidement les exercices pertinents.
+- Les anciens exercices restent compatibles : l'objectif n'est jamais attribué automatiquement et peut être renseigné lors de la modification d'une fiche.
