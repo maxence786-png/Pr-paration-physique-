@@ -1,17 +1,32 @@
 # Prépa Physique Studio
 
-Application exclusivement web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette. Aucun APK Android n’est généré : l’application s’installe depuis le navigateur et fonctionne hors connexion après mise en cache.
+Application exclusivement web progressive (PWA), pensée pour smartphone Android et tablette. Aucun APK Android n’est généré.
+
+## Orientation du projet
+
+- **Pas de planning ni de programmation EPS** : ces fonctions sont assurées par l’application Carnet EPS.
+- Prépa Physique Studio se concentre sur la banque d’exercices, la création d’activités, la pratique côté élève, la publication/synchronisation et le suivi pédagogique.
+- L’espace Wukong sera consacré à la préparation physique générale, sans répertoire de techniques martiales (géré par Bibliothèque Wukong).
+- Les élèves peuvent accéder aux activités par classe ou directement par activité.
+- Le registre publié sur GitHub est public : aucune donnée personnelle d’élève ne doit y être intégrée.
+
+## Version 1.7 – création avancée des activités
+
+- Organisation des exercices en trois phases : échauffement, corps de séance et retour au calme.
+- Marquage des exercices obligatoires ; les autres restent au choix de l’élève.
+- Paramètres de minimum/maximum d’exercices, quotas cardio, jambes, abdominaux et haut du corps.
+- Affichage des activités d’une classe dans l’aperçu élève, avec vérification par activité.
+- Export d’une production élève au format JSON, incluant la phase de chaque exercice.
+- Le planning et les dates de cours ne sont pas gérés dans Prépa Physique Studio.
 
 ## Version 1.6 – publication EPS sans jeton dans le navigateur
 
 - Chaque activité EPS peut être associée à une classe et à un code de classe.
-- L'espace enseignant publie les classes et les activités avec leurs fiches d'exercices dans `data/eps-published.json`.
+- L'espace enseignant exporte les classes et les activités avec leurs fiches d'exercices dans `data/eps-published.json`.
 - Les élèves saisissent leur code pour récupérer les activités de leur classe.
-- La dernière publication est conservée dans le stockage local du navigateur pour consultation hors connexion après une première synchronisation.
-- L’enseignant exporte le registre `eps-published.json` depuis l’application, puis remplace manuellement `data/eps-published.json` dans le dépôt GitHub. Aucun jeton GitHub n’est demandé ni stocké dans le navigateur.
-- Le code de classe est un mécanisme de sélection, pas une authentification forte : le registre publié est public. Ne publier aucune donnée personnelle d'élève.
-- Les élèves actualisent les activités en ligne en saisissant leur code et en lançant la synchronisation. Les changements ne peuvent être reçus au gymnase sans réseau qu'après une synchronisation préalable.
-- Les activités peuvent être datées. À l’export, les activités d’une même classe prévues à la même date sont regroupées dans la liste `lessons` du registre. Les productions élèves ne sont pas centralisées et la synchronisation reste manuelle.
+- La dernière publication est conservée localement pour consultation hors connexion après une première synchronisation.
+- Aucun jeton GitHub n’est demandé ni stocké dans le navigateur.
+- Le registre publié est public et les mises à jour restent manuelles.
 
 ## Version 1.5 – préparation de la publication centralisée EPS (étape initiale)
 
