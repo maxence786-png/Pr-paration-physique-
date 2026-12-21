@@ -10,6 +10,17 @@ Application exclusivement web progressive (PWA), pensée pour smartphone Android
 - Les élèves peuvent accéder aux activités par classe ou directement par activité.
 - Le registre publié sur GitHub est public : aucune donnée personnelle d’élève ne doit y être intégrée.
 
+## Version 2.0 – suivi local des productions élèves
+
+- L'élève renseigne un code individuel pseudonyme fourni par l'enseignant ; aucun nom complet n'est demandé.
+- Chaque restitution JSON contient l'activité, la classe, le code élève, la date et les exercices sélectionnés.
+- L'espace enseignant accepte l'import de plusieurs fichiers JSON en une seule fois.
+- Les productions importées sont regroupées dans un tableau consultable, filtrable par classe, élève ou activité.
+- Le tableau peut être exporté en CSV pour archivage et analyse.
+- Les doublons sont détectés et les productions peuvent être supprimées individuellement.
+- Les productions sont stockées dans le navigateur enseignant ; elles ne sont pas envoyées sur un serveur.
+- Le transfert est manuel (ENT, Pour l'école, AirDrop ou autre moyen de partage). Il n'y a pas de synchronisation automatique entre appareils. Les données locales doivent être sauvegardées par export CSV.
+
 ## Version 1.7 – création avancée des activités
 
 - Organisation des exercices en trois phases : échauffement, corps de séance et retour au calme.
