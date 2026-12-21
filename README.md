@@ -149,3 +149,13 @@ L'application appelle directement l'API Gemini depuis le navigateur : aucun Work
 - Le fonctionnement du chronomètre EPS classique est conservé.
 
 Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressaisie ni migration des exercices n'est nécessaire.
+
+
+## Version 2.9 – fiches de souplesse enrichies
+
+- Filtre de bibliothèque par niveau : débutant, intermédiaire ou avancé.
+- Chaque carte affiche la famille, la durée, le niveau, la zone travaillée et les contextes d'utilisation.
+- Une fiche détaillée repliable regroupe l'objectif, le matériel, la respiration, les erreurs et points de vigilance, les variantes/progressions et le lien vidéo/source lorsqu'ils sont renseignés.
+- La recherche prend aussi en compte les erreurs et les variantes.
+- Dans l'espace élève EPS, les consignes, la respiration, les points de vigilance et les variantes disponibles sont visibles dans les détails de l'exercice.
+- Les données existantes restent compatibles : les champs facultatifs non renseignés ne sont pas inventés.
