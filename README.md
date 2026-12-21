@@ -1,6 +1,6 @@
 # Prépa Physique Studio
 
-Application web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette.
+Application exclusivement web progressive (PWA) de préparation physique, pensée pour smartphone Android et tablette. Aucun APK Android n’est généré : l’application s’installe depuis le navigateur et fonctionne hors connexion après mise en cache.
 
 ## Version 1.6 – publication EPS sans jeton dans le navigateur
 
@@ -62,6 +62,12 @@ Application web progressive (PWA) de préparation physique, pensée pour smartph
 - Export JSON complet, restauration par remplacement ou fusion (exercices, séances, ressources, performances et plans), export CSV des exercices.
 - PWA et cache hors connexion ; les données restent stockées dans le navigateur.
 - Migration des anciennes données conservant les exercices, séances, ressources et performances.
+
+## Choix technique : PWA uniquement
+
+- Le projet ne contient plus de workflow de compilation Android APK ni de configuration Capacitor.
+- Les modifications déclenchent uniquement les contrôles utiles à la PWA et sa publication GitHub Pages.
+- Installation : ouvrir le site dans le navigateur, puis utiliser « Installer l’application » ou « Ajouter à l’écran d’accueil » selon l’appareil.
 
 ## Publication GitHub Pages
 Dans Settings > Pages, choisir Deploy from a branch, branche `main`, dossier `/(root)`.
