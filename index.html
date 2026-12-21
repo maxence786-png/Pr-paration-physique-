@@ -309,7 +309,7 @@ function validateRemoteEPS(id){
 function saveEPSStudentIdentifier(){const value=(val('epsStudentIdentifier')||'').trim().toUpperCase();try{localStorage.setItem('prepaPhysiqueEPSStudentIdentifier',value)}catch(e){}}
 function loadEPSStudentIdentifier(){const el=document.getElementById('epsStudentIdentifier');if(el)el.value=localStorage.getItem('prepaPhysiqueEPSStudentIdentifier')||''}
 function exportRemoteEPSWork(id){
- const {activity:a,items}=selectedRemoteEPS(id);if(!a)return;
+ const {card,activity:a,items}=selectedRemoteEPS(id);if(!a||!card)return;
  const studentCode=(val('epsStudentIdentifier')||'').trim().toUpperCase();
  if(!studentCode){alert('Renseigne ton code individuel donné par l’enseignant avant de restituer ta séance.');document.getElementById('epsStudentIdentifier')?.focus();return;}
  const report={schemaVersion:3,submissionId:uid(),activityId:a.id,activity:a.name,class:a.className||'',classCode:a.classCode||'',studentCode,createdAt:new Date().toISOString(),format:card.querySelector('.remoteEPSFormatChoice')?.value||a.format||'Libre',exerciseCount:items.length,exercises:items.map(e=>({id:e.id,name:e.name,category:e.cat||e.category||'',phase:(a.exercisePhases||{})[e.id]||'main',gear:e.gear||''}))};
