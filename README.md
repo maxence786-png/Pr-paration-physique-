@@ -10,6 +10,17 @@ Application exclusivement web progressive (PWA), pensée pour smartphone Android
 - Les élèves peuvent accéder aux activités par classe ou directement par activité.
 - Le registre publié sur GitHub est public : aucune donnée personnelle d’élève ne doit y être intégrée.
 
+## Version 2.6 – socle Souplesse & Étirements
+
+- Ajout d'un espace dédié à la souplesse, séparant **mobilité dynamique** et **étirements statiques**.
+- Bibliothèque commune filtrable selon les contextes EPS, Wukong et Personnel.
+- Fiches enrichies : durée, travail gauche/droite, illustration facultative, consignes et contextes d'utilisation.
+- Création de séances de souplesse avec chronométrage guidé, durées propres à chaque exercice, alternance automatique gauche/droite et temps de transition.
+- Les exercices peuvent être créés manuellement ou extraits via l'import IA existant (PDF, photos et vidéos analysées à partir d'images représentatives), avec relecture et validation avant ajout.
+- Les exercices de souplesse restent sélectionnables dans les activités EPS et peuvent être affectés à l'échauffement, au corps de séance ou au retour au calme.
+- À défaut d'image, l'application affiche un schéma simplifié généré localement. Les médias d'origine ne sont pas automatiquement conservés.
+- Les fiches validées restent accessibles hors connexion ; l'analyse IA nécessite Internet. Les données sont incluses dans la sauvegarde JSON.
+
 ## Version 2.0 – suivi local des productions élèves
 
 - L'élève renseigne un code individuel pseudonyme fourni par l'enseignant ; aucun nom complet n'est demandé.
