@@ -1,6 +1,14 @@
 # Prépa Physique Studio
 
-## Version 4.8 – sauvegarde IndexedDB des fiches IA en attente
+## Version 4.9 – reprise des imports sans doublons
+
+- Chaque fiche issue d’un fichier conserve l’identifiant stable du travail d’import.
+- Si l’application est interrompue après la sauvegarde des résultats mais avant le marquage du fichier comme terminé, la reprise remplace les résultats de ce même travail au lieu de les ajouter une seconde fois.
+- En cas d’échec de sauvegarde pendant le traitement, la liste précédente des fiches en attente est restaurée intégralement.
+- Le message d’échec de sauvegarde finale n’est plus écrasé par le message de fin d’import.
+- Cache PWA renouvelé en V49.
+
+## Socle V4.8 – sauvegarde IndexedDB des fiches IA en attente
 
 - Les fiches IA en attente de validation sont désormais stockées dans IndexedDB, séparément de la file des fichiers sources.
 - Migration automatique des fiches déjà présentes dans l’ancien stockage local : la copie historique n’est supprimée qu’après lecture de contrôle de la copie IndexedDB.

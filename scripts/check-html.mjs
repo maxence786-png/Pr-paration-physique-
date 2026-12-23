@@ -13,15 +13,19 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 4\.8/, 'The visible application version must match the V4.8 release');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v48/, 'The PWA cache must be renewed for V4.8');
+assert.match(html, /VERSION 4.9/, 'The visible application version must match the V4.8 release');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v49/, 'The PWA cache must be renewed for V4.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
-assert.match(script, /window\.pendingAIImports\.splice\(pendingStart\)/,
-  'Failed persistence must roll back only the current file results');
+assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
+  'Failed persistence must restore the complete previous pending list');
 assert.match(script, /if\(!pendingSaved\)[\s\S]*db\.exercises=previous[\s\S]*window\.pendingAIImports=previousPending[\s\S]*Aucun exercice n’a été ajouté/,
   'AI validation must roll back the library and restore all pending sheets when pending persistence fails');
 console.log('Prépa Physique Studio: static checks passed.');
+assert.match(script, /previousPending=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previousPending\.filter\(e=>e\.sourceJobKey!==job\.key\)/, 'Retrying an interrupted source must replace its prior pending results instead of duplicating them');
+assert.match(script, /e\.sourceJobKey=job\.key/, 'Each AI result must retain its stable source job key');
+assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/, 'Failed persistence must restore the complete previous pending list');
+assert.match(script, /const pendingPersisted=await persistPendingAI\(\);[\s\S]*!pendingPersisted\?'ATTENTION : sauvegarde/, 'Final persistence failures must remain visible and not be overwritten by completion status');
 
 assert.match(script, /indexedDB\.open\('prepa-physique-media-v1',3\)/, 'Pending AI storage must use the upgraded IndexedDB schema');
 assert.match(script, /createObjectStore\('pendingAI',\{keyPath:'key'\}\)/, 'The pending AI object store must be created');
