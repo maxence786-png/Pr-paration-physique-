@@ -19,4 +19,6 @@ assert.match(script, /if\(!persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /window\.pendingAIImports\.splice\(pendingStart\)/,
   'Failed persistence must roll back only the current file results');
+assert.match(script, /if\(!pendingSaved\)[\s\S]*db\.exercises=previous[\s\S]*window\.pendingAIImports=previousPending[\s\S]*Aucun exercice n’a été ajouté/,
+  'AI validation must roll back the library and restore all pending sheets when pending persistence fails');
 console.log('Prépa Physique Studio: static checks passed.');

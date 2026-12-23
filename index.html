@@ -304,10 +304,19 @@ function confirmAIImports(){
   }
   window.pendingAIImports=previousPending.filter(e=>!selected.includes(e));
   const pendingSaved=persistPendingAI();
+  if(!pendingSaved){
+   // Transaction atomique : si les fiches restantes ne peuvent pas être sauvegardées,
+   // annule aussi l'ajout à la bibliothèque et restaure la file IA d'origine.
+   db.exercises=previous;
+   try{localStorage.removeItem(NEWKEY)}catch(rollbackError){}
+   try{if(pendingRaw!==null)localStorage.setItem(PENDING_IMPORT_KEY,pendingRaw)}catch(restoreError){}
+   window.pendingAIImports=previousPending;
+   throw Error('Espace insuffisant pour conserver les autres fiches. Aucun exercice n’a été ajouté : libère de l’espace puis recommence.');
+  }
   renderAll();
   const msg=toAdd.length+' exercice(s) enregistré(s) dans la bibliothèque.'+(duplicates?' '+duplicates+' doublon(s) ignoré(s).':'');
   if(box)box.innerHTML='<div class="notice success">'+esc(msg)+'</div>'+(window.pendingAIImports.length?'<button class="btn" onclick="renderAIImportReview()">Afficher les autres fiches en attente ('+window.pendingAIImports.length+')</button>':'');
-  if(status)status.textContent='Enregistrement réussi : '+toAdd.length+' exercice(s) ajouté(s).'+(pendingSaved?'':' Les autres fiches restent visibles en mémoire ; exporte une sauvegarde avant de quitter.');
+  if(status)status.textContent='Enregistrement réussi : '+toAdd.length+' exercice(s) ajouté(s).';
  }catch(e){if(status)status.textContent='Échec de l’enregistrement : '+shortGeminiError(e)+' Les fiches analysées ne sont pas supprimées.';if(box){const notice=document.createElement('div');notice.className='notice warning compact-error';notice.textContent='Enregistrement non effectué : '+shortGeminiError(e)+' Les fiches restent disponibles.';box.prepend(notice)}}
 }
 function normalizeImportKey(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
