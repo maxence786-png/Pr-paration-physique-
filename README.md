@@ -1,6 +1,17 @@
 # Prépa Physique Studio
 
-## Version 4.1 – import massif fiches + vidéos sans analyse vidéo
+## Version 4.6 – fiabilisation des imports IA et de la sauvegarde
+
+- File d'import persistante dans IndexedDB, avec état par fichier, pause, reprise et relance des erreurs.
+- Récupération des imports interrompus après fermeture ou rechargement de l'application.
+- Import groupé de fiches PDF / images et de vidéos associées ; les vidéos restent stockées localement et ne sont jamais envoyées à Gemini.
+- Association automatique des vidéos par nom de fichier, avec correction manuelle avant validation.
+- Choix du modèle Gemini Flash ou Flash-Lite selon le besoin et le volume d'import.
+- Validation explicite des fiches IA avant ajout à la bibliothèque, détection des doublons et conservation des résultats en cas d'échec d'enregistrement.
+- Enregistrement et sauvegarde des exercices analysés avec messages d'erreur plus explicites.
+- Bouton de vidage de la file d'import, sans supprimer les exercices déjà enregistrés ni les résultats IA en attente de validation.
+
+## Socle V4.1 – import massif fiches + vidéos sans analyse vidéo
 
 - Import en une seule sélection de fiches PDF / images et de vidéos associées.
 - Gemini analyse uniquement les fiches PDF et images. Les fichiers vidéo ne sont jamais envoyés à Gemini : aucune extraction d’images, aucun traitement vidéo et aucun crédit IA consommé pour les vidéos.
