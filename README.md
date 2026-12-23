@@ -209,3 +209,9 @@ Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressais
 - Ce verrou est une protection d'interface locale, pas une authentification forte.
 - Le projet reste une PWA statique, sans Firebase ni Supabase ; publications EPS transférées par fichier JSON et productions élèves par fichiers.
 - Migration compatible : les anciennes sauvegardes conservent leurs données. Les parcours et séances de souplesse sont sauvegardés.
+
+
+## Version 4.1 — version visible et actualisation PWA
+- Harmonisation du numéro affiché dans l'en-tête et le pied de page avec la version de l'application.
+- Cache PWA renouvelé (V41) pour déclencher la récupération des fichiers actualisés.
+- Aucune migration de données : les données locales existantes sont conservées.
