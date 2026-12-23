@@ -1,5 +1,17 @@
 # Prépa Physique Studio
 
+## Version 4.1 – import massif fiches + vidéos sans analyse vidéo
+
+- Import en une seule sélection de fiches PDF / images et de vidéos associées.
+- Gemini analyse uniquement les fiches PDF et images. Les fichiers vidéo ne sont jamais envoyés à Gemini : aucune extraction d’images, aucun traitement vidéo et aucun crédit IA consommé pour les vidéos.
+- Les vidéos sont enregistrées localement dans IndexedDB, avec une limite de 150 Mo par fichier pour éviter les imports démesurés.
+- Association automatique par nom de fichier (nom identique hors extension), puis choix manuel de la vidéo dans l’écran de validation.
+- Lecture vidéo intégrée à la fiche de l’exercice, avec contrôles natifs du navigateur.
+- Les fiches conservent les champs pédagogiques (nom, catégorie, objectif, muscles, matériel, niveau, respiration, description, vigilance, variantes). Les champs durée et répétitions sont supprimés de la bibliothèque : ils sont définis au moment de construire chaque séance.
+- Les anciennes données restent lisibles ; les anciennes valeurs durée/répétitions ne sont plus affichées ni réutilisées comme réglages par défaut de séance.
+- Les vidéos importées sont stockées sur l’appareil qui les a importées. Elles ne sont pas incluses dans les sauvegardes JSON et ne sont pas automatiquement transférées vers les appareils élèves : conserver les fichiers vidéo originaux. Pour un affichage sur plusieurs appareils, utiliser une URL vidéo accessible ou prévoir un transfert média séparé.
+
+
 Application exclusivement web progressive (PWA), pensée pour smartphone Android et tablette. Aucun APK Android n’est généré.
 
 ## Orientation du projet
@@ -98,9 +110,9 @@ Application exclusivement web progressive (PWA), pensée pour smartphone Android
 - Chronomètre d'intervalles travail/repos avec tours, pause et réinitialisation.
 
 ### Imports, sauvegardes et fonctionnement
-- Import intelligent de PDF, photos et vidéos via l'API Gemini.
+- Import intelligent de PDF et photos via l'API Gemini ; les vidéos associées sont conservées localement sans analyse IA.
 - Extraction de plusieurs exercices par support et préremplissage des champs.
-- Analyse vidéo par échantillonnage de 3 à 8 images représentatives (sans transcription audio).
+- Les vidéos ne sont pas analysées par l'IA et ne consomment aucun crédit Gemini.
 - Révision et modification des fiches, indicateur de confiance, provenance et détection de doublons avant validation.
 - Clé API Gemini enregistrée dans le stockage local du navigateur, hors sauvegarde JSON.
 - Import CSV, JSON et texte conservé comme fonction secondaire.
