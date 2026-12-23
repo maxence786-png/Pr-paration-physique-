@@ -13,7 +13,7 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 4\\.7/, 'The visible application version must match the V4.7 release');
+assert.match(html, /VERSION 4\.7/, 'The visible application version must match the V4.7 release');
 assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v47/, 'The PWA cache must be renewed for V4.7');
 assert.match(script, /if\(!persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
