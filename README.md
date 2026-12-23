@@ -1,6 +1,14 @@
 # Prépa Physique Studio
 
-## Version 4.7 – imports IA protégés contre la saturation du stockage local
+## Version 4.8 – sauvegarde IndexedDB des fiches IA en attente
+
+- Les fiches IA en attente de validation sont désormais stockées dans IndexedDB, séparément de la file des fichiers sources.
+- Migration automatique des fiches déjà présentes dans l’ancien stockage local : la copie historique n’est supprimée qu’après lecture de contrôle de la copie IndexedDB.
+- En cas d’indisponibilité d’IndexedDB, l’application conserve un repli vers le stockage local historique.
+- La validation des fiches attend la fin de la migration et conserve le mécanisme de retour arrière si la sauvegarde échoue.
+- Le cache PWA est renouvelé pour garantir le chargement de la nouvelle version.
+
+## Socle V4.7 – imports IA protégés contre la saturation du stockage local
 
 - Les résultats d’un fichier ne sont considérés comme terminés qu’après leur sauvegarde effective.
 - Si le stockage local est saturé, les résultats temporaires du fichier courant sont annulés et le document source reste dans la file avec le statut erreur pour une nouvelle tentative.
