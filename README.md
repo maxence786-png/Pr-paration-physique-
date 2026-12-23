@@ -1,6 +1,12 @@
 # Prépa Physique Studio
 
-## Version 4.6 – fiabilisation des imports IA et de la sauvegarde
+## Version 4.7 – imports IA protégés contre la saturation du stockage local
+
+- Les résultats d’un fichier ne sont considérés comme terminés qu’après leur sauvegarde effective.
+- Si le stockage local est saturé, les résultats temporaires du fichier courant sont annulés et le document source reste dans la file avec le statut erreur pour une nouvelle tentative.
+- Les exercices déjà enregistrés et les autres résultats en attente ne sont pas supprimés.
+
+## Socle V4.6 – fiabilisation des imports IA et de la sauvegarde
 
 - File d'import persistante dans IndexedDB, avec état par fichier, pause, reprise et relance des erreurs.
 - Récupération des imports interrompus après fermeture ou rechargement de l'application.
