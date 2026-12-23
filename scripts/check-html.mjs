@@ -13,4 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
+assert.match(script, /if\(!persistPendingAI\(\)\).*Stockage local saturé/s,
+  'AI import results must be persisted before the source file is marked done');
+assert.match(script, /window\.pendingAIImports\.splice\(pendingStart\)/,
+  'Failed persistence must roll back only the current file results');
 console.log('Prépa Physique Studio: static checks passed.');
