@@ -45,7 +45,7 @@ assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\
 assert.match(script, /function getImportMimeType\(file\)/, 'PDF and image MIME types must fall back to file extensions');
 assert.match(script, /finish==='MAX_TOKENS'/, 'Truncated Gemini responses must be rejected');
 assert.match(script, /if\(!mapped.length\)throw Error\('Aucun exercice exploitable détecté/, 'Empty or unusable AI extraction must not be marked as successful');
-assert.match(script, /if\(!isVideoFile\(file\)&&!isSheetFile\(file\)\)/, 'Queue validation must use normalized MIME types');
+assert.match(script, /const video=isVideoFile\(file\),sheet=isSheetFile\(file\),mime=getImportMimeType\(file\)/, 'Queue validation must use normalized MIME types');
 assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
 
 assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
