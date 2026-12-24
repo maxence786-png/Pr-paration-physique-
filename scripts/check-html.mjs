@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.1/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v61/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.2/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v62/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -74,3 +74,8 @@ assert.match(script, /Voir la fiche et modifier les détails/, 'The review scree
 assert.match(script, /Tout cocher/, 'The review screen must support selecting all extracted exercises');
 assert.match(script, /sourceDocs/, 'Original PDF and image sources must be retained for later preview');
 assert.match(script, /await Promise\.all\(\[worker\(\),worker\(\)\]\)/, 'The import queue must process up to two documents concurrently');
+
+assert.match(script, /researchNeeded:x\.researchNeeded===true/, 'Image-only imports must trigger web research only when the visual analysis requests it');
+assert.match(script, /googleSearch:\{\}/, 'Image-only research must use Gemini Google Search grounding');
+assert.match(script, /researchSources=research\.sources/, 'Grounded web sources must be retained on the reviewed exercise');
+assert.match(script, /Sources consultées/, 'The exercise review must display links to the web sources used');
