@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.3/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v63/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.4/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v64/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -86,3 +86,8 @@ assert.match(script, /Un étirement statique vise principalement l’allongement
 assert.match(script, /candidateId:e\.id\|\|String\(index\)/, 'Research results must be matched to the originating exercise, not only similar names');
 assert.match(script, /classificationReason=match\.classificationReason/, 'The biomechanical classification rationale must be retained for review');
 assert.match(script, /Justification de la catégorie/, 'The review card must show why an exercise was classified in its category');
+
+assert.match(script, /CAS DE RÉFÉRENCE OBLIGATOIRE/, 'The legs-up-the-wall reference must be explicitly classified as stretch/recovery, not abs');
+assert.match(script, /Jambes au mur/, 'The named legs-up-the-wall regression case must be preserved');
+assert.match(script, /Ne classe jamais ce cas en Renforcement, Gainage ou abdominaux/, 'The legs-up-the-wall case must never be misclassified as strengthening or abs');
+assert.match(script, /ne la copie pas dans la fiche d’exercice/, 'Timer text in a source image must not be copied into exercise prescription fields');
