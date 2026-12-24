@@ -22,9 +22,9 @@ assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImport
 assert.match(script, /if\(!pendingSaved\)[\s\S]*db\.exercises=previous[\s\S]*window\.pendingAIImports=previousPending[\s\S]*Aucun exercice n’a été ajouté/,
   'AI validation must roll back the library and restore all pending sheets when pending persistence fails');
 console.log('Prépa Physique Studio: static checks passed.');
-assert.match(script, /previousPending=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previousPending\.filter\(e=>e\.sourceJobKey!==job\.key\)/, 'Retrying an interrupted source must replace its prior pending results instead of duplicating them');
+assert.match(script, /previous=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previous\.filter\(e=>e\.sourceJobKey!==job\.key\)/, 'Retrying an interrupted source must replace its prior pending results instead of duplicating them');
 assert.match(script, /e\.sourceJobKey=job\.key/, 'Each AI result must retain its stable source job key');
-assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/, 'Failed persistence must restore the complete previous pending list');
+assert.match(script, /const previous=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previous\.filter\(e=>e\.sourceJobKey!==job\.key\)[\s\S]*if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/, 'Failed concurrent persistence must restore the complete previous pending list');
 assert.match(script, /const pendingPersisted=await persistPendingAI\(\);[\s\S]*!pendingPersisted\?'ATTENTION : sauvegarde/, 'Final persistence failures must remain visible and not be overwritten by completion status');
 
 assert.match(script, /indexedDB\.open\('prepa-physique-media-v1',3\)/, 'Pending AI storage must use the upgraded IndexedDB schema');
