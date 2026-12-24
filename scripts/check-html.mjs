@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.2/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v62/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.3/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v63/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -79,3 +79,10 @@ assert.match(script, /researchNeeded:x\.researchNeeded===true/, 'Image-only impo
 assert.match(script, /googleSearch:\{\}/, 'Image-only research must use Gemini Google Search grounding');
 assert.match(script, /researchSources=research\.sources/, 'Grounded web sources must be retained on the reviewed exercise');
 assert.match(script, /Sources consultées/, 'The exercise review must display links to the web sources used');
+
+assert.match(script, /cat:get\('cat','categorie','category','type','famille'\)/, 'AI category output must be mapped instead of silently defaulting to strength');
+assert.match(script, /Ne déduis JAMAIS qu’un exercice est abdominal/, 'Visual classification must not confuse trunk stabilization with abdominal training');
+assert.match(script, /Un étirement statique vise principalement l’allongement/, 'Image-only research must distinguish static stretching from core stability');
+assert.match(script, /candidateId:e\.id\|\|String\(index\)/, 'Research results must be matched to the originating exercise, not only similar names');
+assert.match(script, /classificationReason=match\.classificationReason/, 'The biomechanical classification rationale must be retained for review');
+assert.match(script, /Justification de la catégorie/, 'The review card must show why an exercise was classified in its category');
