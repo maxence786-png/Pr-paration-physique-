@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 5.4/, 'The visible application version must match the V4.8 release');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v54/, 'The PWA cache must be renewed for V4.8');
+assert.match(html, /VERSION 5.4/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v54/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
@@ -54,4 +54,4 @@ assert.match(script, /restauration de la vidéo précédente/i, 'Video storage f
 
 assert.match(script, /async function processAIImportQueue\(\)[\s\S]*try\{await queuePut\(job\)\}catch\(e\)\{errors\+\+;[\s\S]*continue\}/, 'A failed per-file processing-state write must not stop later queue items');
 assert.match(script, /Résultat de '\+job\.name\+' non confirmé dans la file/, 'Unconfirmed final queue writes must be reported while preserving recoverability');
-assert.match(script, /const processing=latest\.filter\(j=>j\.status==='processing'\)\.length/, 'The final queue summary must expose files requiring recovery');
+assert.match(script, /processing=latest\\.filter\\(j=>j\\.status==='processing'\\)\\.length/, 'The final queue summary must expose files requiring recovery');
