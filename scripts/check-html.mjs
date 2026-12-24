@@ -50,4 +50,4 @@ assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
 
 assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
 assert.match(script, /La vidéo enregistrée ne correspond pas au fichier source/, 'Video blobs must be read back and verified');
-assert.match(script, /Restauration de la vidéo précédente/, 'Video storage failure must attempt rollback');
+assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
