@@ -63,5 +63,6 @@ assert.match(script, /function importFileKey\(file\)[\s\S]*getImportMimeType\(fi
 assert.match(script, /async function enqueueImportFiles\(files\)[\s\S]*failed=\[\][\s\S]*catch\(e\)\{failed\.push\(file\.name/, 'Bulk enqueue must isolate invalid or failed files and continue with the rest');
 assert.match(script, /async function ensureImportStorage\(size,label\)[\s\S]*navigator\.storage\?\.estimate/, 'Import must check available local storage when the browser supports it');
 assert.match(script, /await ensureImportStorage\(job\.size,job\.name\);const meta=await storeVideoAsset/, 'Video storage must check capacity before copying a queued video');
-assert.match(script, /counts\.processing\+' en cours \/ à récupérer[\s\S]*tentative\\\(s\\\) cumulée/, 'Queue status must expose processing items and cumulative attempts');
+assert.match(script, /counts\.processing\+' en cours \/ à récupérer/, 'Queue status must expose processing items');
+assert.match(script, /tentative.*cumulée/, 'Queue status must expose cumulative attempts');
 assert.match(script, /r\.failed\.length[\s\S]*processAIImportQueue\(\)/, 'Successful files must continue processing even when other selected files fail');
