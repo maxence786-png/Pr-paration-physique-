@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.0/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v60/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.1/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v61/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
@@ -66,3 +66,8 @@ assert.match(script, /await ensureImportStorage\(job\.size,job\.name\);const met
 assert.match(script, /counts\.processing\+' en cours \/ à récupérer/, 'Queue status must expose processing items');
 assert.match(script, /tentative.*cumulée/, 'Queue status must expose cumulative attempts');
 assert.match(script, /r\.failed\.length[\s\S]*processAIImportQueue\(\)/, 'Successful files must continue processing even when other selected files fail');
+
+assert.match(script, /Sélection multiple possible : ajoute plusieurs PDF et photos en une fois/, 'The import UI must explain multi-document selection and individual exercise review');
+assert.match(script, /ne regroupe jamais plusieurs exercices dans une seule fiche/, 'AI extraction must request one distinct result per exercise');
+assert.match(script, /sourceCounts=arr\.reduce/, 'The review screen must report exercise counts by source document');
+assert.match(script, /Chaque exercice est modifiable et peut être coché séparément/, 'The review screen must explain per-exercise selection');
