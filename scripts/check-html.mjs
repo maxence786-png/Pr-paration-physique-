@@ -54,4 +54,4 @@ assert.match(script, /restauration de la vidéo précédente/i, 'Video storage f
 
 assert.match(script, /async function processAIImportQueue\(\)[\s\S]*try\{await queuePut\(job\)\}catch\(e\)\{errors\+\+;[\s\S]*continue\}/, 'A failed per-file processing-state write must not stop later queue items');
 assert.match(script, /Résultat de '\+job\.name\+' non confirmé dans la file/, 'Unconfirmed final queue writes must be reported while preserving recoverability');
-assert.match(script, /processing=latest\\.filter\\(j=>j\\.status==='processing'\\)\\.length/, 'The final queue summary must expose files requiring recovery');
+assert.match(script, /processing=latest\.filter\(j=>j\.status==='processing'\)\.length/, 'The final queue summary must expose files requiring recovery');
