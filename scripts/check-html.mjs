@@ -27,7 +27,7 @@ assert.match(script, /e\.sourceJobKey=job\.key/, 'Each AI result must retain its
 assert.match(script, /const previous=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previous\.filter\(e=>e\.sourceJobKey!==job\.key\)[\s\S]*if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/, 'Failed concurrent persistence must restore the complete previous pending list');
 assert.match(script, /const pendingPersisted=await persistPendingAI\(\);[\s\S]*!pendingPersisted\?'ATTENTION : sauvegarde/, 'Final persistence failures must remain visible and not be overwritten by completion status');
 
-assert.match(script, /indexedDB\.open\('prepa-physique-media-v1',3\)/, 'Pending AI storage must use the upgraded IndexedDB schema');
+assert.match(script, /indexedDB\.open\('prepa-physique-media-v1',4\)/, 'Pending AI storage must use the upgraded IndexedDB schema');
 assert.match(script, /createObjectStore\('pendingAI',\{keyPath:'key'\}\)/, 'The pending AI object store must be created');
 assert.match(script, /async function initializePendingAI[\s\S]*saved&&Array\.isArray\(saved\.items\)/, 'Existing pending AI data must be migrated or loaded from IndexedDB');
 assert.match(script, /async function savePendingAI[\s\S]*localStorage\.removeItem\(PENDING_IMPORT_KEY\)[\s\S]*PENDING_IMPORT_FALLBACK_KEY/, 'Legacy localStorage data may only be removed after the IndexedDB write and read-back');
