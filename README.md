@@ -1,5 +1,13 @@
 # Prépa Physique Studio
 
+## Version 5.5 – reprise après interruption renforcée
+
+- La récupération des tâches restées en cours est désormais isolée fichier par fichier : une écriture qui échoue ne bloque plus les autres reprises.
+- Les fichiers dont la remise en attente n’a pas été confirmée restent signalés comme à vérifier ; aucune source n’est supprimée.
+- La relance des fichiers en erreur continue même si la remise en attente de l’un d’eux échoue.
+- Le bilan indique le nombre de tâches reprises et celles qui nécessitent une nouvelle tentative.
+- Cache PWA renouvelé en V55.
+
 ## Version 5.4 – file d’import résistante aux erreurs
 
 - Une erreur de sauvegarde sur un fichier ne bloque plus le traitement des fichiers suivants.
