@@ -91,3 +91,8 @@ assert.match(script, /CAS DE RÉFÉRENCE OBLIGATOIRE/, 'The legs-up-the-wall ref
 assert.match(script, /Jambes au mur/, 'The named legs-up-the-wall regression case must be preserved');
 assert.match(script, /Ne classe jamais ce cas en Renforcement, Gainage ou abdominaux/, 'The legs-up-the-wall case must never be misclassified as strengthening or abs');
 assert.match(script, /ne la copie pas dans la fiche d’exercice/, 'Timer text in a source image must not be copied into exercise prescription fields');
+
+
+assert.match(script, /async function queueClearAndVerify\(\).*remaining\.length/s, 'Clearing the import queue must be verified by reading the store back');
+assert.match(script, /clearQueueAfterPause=true;importPauseRequested=true/, 'Clear while processing must request a safe stop and then clear without requiring a separate pause');
+assert.match(script, /Échec du vidage/, 'Queue clear failures must be visible to the user');
