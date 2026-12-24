@@ -1,5 +1,14 @@
 # Prépa Physique Studio
 
+## Version 5.1 – commandes disponibles après mise en pause
+
+- Après une demande de pause, les commandes « Relancer les erreurs » et « Vider la file » deviennent accessibles sans interrompre brutalement le fichier en cours.
+- La relance des erreurs peut être programmée pendant la fin du fichier en cours ; seuls les fichiers en erreur sont remis en attente.
+- Le vidage peut être programmé après la fin du fichier en cours et supprime uniquement les fichiers sources de la file IndexedDB.
+- Les exercices enregistrés, les vidéos de la bibliothèque et les fiches IA en attente de validation sont conservés.
+- Si un vidage et une relance sont demandés simultanément, l’application empêche les deux opérations de se contredire.
+- Cache PWA renouvelé en V51.
+
 ## Version 5.0 – vérification des écritures de la file d’import
 
 - Chaque modification d’un élément de la file (ajout, passage en traitement, réussite, erreur, pause ou reprise) est relue depuis IndexedDB avant que l’application considère l’écriture confirmée.
