@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.3/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v63/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.4/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v64/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -39,7 +39,7 @@ assert.match(script, /async function queuePut\(job\)[\s\S]*await idbRequest\('im
 
 assert.match(script, /clearQueueAfterPause=true/, 'Clearing the import queue after a pause must be deferred until the active file finishes');
 assert.match(script, /retryErrorsAfterPause=true/, 'Retrying errors after a pause must be deferred until the active file finishes');
-assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*Les exercices enregistrés, les vidéos et les fiches IA en attente de validation seront conservés/, 'Clearing the source queue must preserve validated exercises and pending AI results');
+assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*Les exercices déjà enregistrés, les vidéos et les fiches IA en attente de validation seront conservés/, 'Clearing the source queue must preserve validated exercises and pending AI results');
 assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits');
 
 assert.match(script, /function getImportMimeType\(file\)/, 'PDF and image MIME types must fall back to file extensions');
@@ -86,3 +86,13 @@ assert.match(script, /Un étirement statique vise principalement l’allongement
 assert.match(script, /candidateId:e\.id\|\|String\(index\)/, 'Research results must be matched to the originating exercise, not only similar names');
 assert.match(script, /classificationReason=match\.classificationReason/, 'The biomechanical classification rationale must be retained for review');
 assert.match(script, /Justification de la catégorie/, 'The review card must show why an exercise was classified in its category');
+
+assert.match(script, /CAS DE RÉFÉRENCE OBLIGATOIRE/, 'The legs-up-the-wall reference must be explicitly classified as stretch/recovery, not abs');
+assert.match(script, /Jambes au mur/, 'The named legs-up-the-wall regression case must be preserved');
+assert.match(script, /Ne classe jamais ce cas en Renforcement, Gainage ou abdominaux/, 'The legs-up-the-wall case must never be misclassified as strengthening or abs');
+assert.match(script, /ne la copie pas dans la fiche d’exercice/, 'Timer text in a source image must not be copied into exercise prescription fields');
+
+
+assert.match(script, /async function queueClearAndVerify\(\).*remaining\.length/s, 'Clearing the import queue must be verified by reading the store back');
+assert.match(script, /clearQueueAfterPause=true;importPauseRequested=true/, 'Clear while processing must request a safe stop and then clear without requiring a separate pause');
+assert.match(script, /Échec du vidage/, 'Queue clear failures must be visible to the user');
