@@ -13,21 +13,21 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.0/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v60/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.1/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v61/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
-assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
+assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
   'Failed persistence must restore the complete previous pending list');
 assert.match(script, /if\(!pendingSaved\)[\s\S]*db\.exercises=previous[\s\S]*window\.pendingAIImports=previousPending[\s\S]*Aucun exercice n’a été ajouté/,
   'AI validation must roll back the library and restore all pending sheets when pending persistence fails');
 console.log('Prépa Physique Studio: static checks passed.');
-assert.match(script, /previousPending=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previousPending\.filter\(e=>e\.sourceJobKey!==job\.key\)/, 'Retrying an interrupted source must replace its prior pending results instead of duplicating them');
+assert.match(script, /previous=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previous\.filter\(e=>e\.sourceJobKey!==job\.key\)/, 'Retrying an interrupted source must replace its prior pending results instead of duplicating them');
 assert.match(script, /e\.sourceJobKey=job\.key/, 'Each AI result must retain its stable source job key');
-assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/, 'Failed persistence must restore the complete previous pending list');
+assert.match(script, /const previous=window\.pendingAIImports\.slice\(\);window\.pendingAIImports=previous\.filter\(e=>e\.sourceJobKey!==job\.key\)[\s\S]*if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/, 'Failed concurrent persistence must restore the complete previous pending list');
 assert.match(script, /const pendingPersisted=await persistPendingAI\(\);[\s\S]*!pendingPersisted\?'ATTENTION : sauvegarde/, 'Final persistence failures must remain visible and not be overwritten by completion status');
 
-assert.match(script, /indexedDB\.open\('prepa-physique-media-v1',3\)/, 'Pending AI storage must use the upgraded IndexedDB schema');
+assert.match(script, /indexedDB\.open\('prepa-physique-media-v1',4\)/, 'Pending AI storage must use the upgraded IndexedDB schema');
 assert.match(script, /createObjectStore\('pendingAI',\{keyPath:'key'\}\)/, 'The pending AI object store must be created');
 assert.match(script, /async function initializePendingAI[\s\S]*saved&&Array\.isArray\(saved\.items\)/, 'Existing pending AI data must be migrated or loaded from IndexedDB');
 assert.match(script, /async function savePendingAI[\s\S]*localStorage\.removeItem\(PENDING_IMPORT_KEY\)[\s\S]*PENDING_IMPORT_FALLBACK_KEY/, 'Legacy localStorage data may only be removed after the IndexedDB write and read-back');
@@ -52,7 +52,7 @@ assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blo
 assert.match(script, /La vidéo enregistrée ne correspond pas au fichier source/, 'Video blobs must be read back and verified');
 assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
 
-assert.match(script, /async function processAIImportQueue\(\)[\s\S]*try\{await queuePut\(job\)\}catch\(e\)\{errors\+\+;[\s\S]*continue\}/, 'A failed per-file processing-state write must not stop later queue items');
+assert.match(script, /async function processAIImportQueue\(\)[\s\S]*async function handleJob\(job\)[\s\S]*catch\(e\)\{errors\+\+;[\s\S]*return\}/, 'A failed per-file processing-state write must not stop later queue items');
 assert.match(script, /Résultat de '\+job\.name\+' non confirmé dans la file/, 'Unconfirmed final queue writes must be reported while preserving recoverability');
 assert.match(script, /processing=latest\.filter\(j=>j\.status==='processing'\)\.length/, 'The final queue summary must expose files requiring recovery');
 
@@ -66,3 +66,11 @@ assert.match(script, /await ensureImportStorage\(job\.size,job\.name\);const met
 assert.match(script, /counts\.processing\+' en cours \/ à récupérer/, 'Queue status must expose processing items');
 assert.match(script, /tentative.*cumulée/, 'Queue status must expose cumulative attempts');
 assert.match(script, /r\.failed\.length[\s\S]*processAIImportQueue\(\)/, 'Successful files must continue processing even when other selected files fail');
+
+assert.match(html, /Sélection multiple possible : ajoute plusieurs PDF et photos en une fois/, 'The import UI must explain multi-document selection and individual exercise review');
+assert.match(script, /ne regroupe jamais plusieurs exercices dans une seule fiche/, 'AI extraction must request one distinct result per exercise');
+assert.match(script, /sourceCounts=arr\.reduce/, 'The review screen must report exercise counts by source document');
+assert.match(script, /Voir la fiche et modifier les détails/, 'The review screen must keep full exercise details collapsed until requested');
+assert.match(script, /Tout cocher/, 'The review screen must support selecting all extracted exercises');
+assert.match(script, /sourceDocs/, 'Original PDF and image sources must be retained for later preview');
+assert.match(script, /await Promise\.all\(\[worker\(\),worker\(\)\]\)/, 'The import queue must process up to two documents concurrently');
