@@ -1,5 +1,12 @@
 # Prépa Physique Studio
 
+## Version 5.3 – intégrité des fichiers et stockage vidéo
+
+- La mise en file vérifie désormais la présence et la taille du fichier source après écriture IndexedDB, pas seulement les métadonnées de la tâche.
+- Le stockage vidéo vérifie la relecture du blob après écriture avant de publier sa fiche dans le catalogue local.
+- En cas d’échec de vérification ou d’index local saturé, l’ancienne vidéo est restaurée (ou le nouvel objet supprimé) afin d’éviter les entrées orphelines et les remplacements partiels.
+- Cache PWA renouvelé en V53.
+
 ## Version 5.2 – validation stricte et reprise des imports
 
 - Reconnaissance des PDF et images à partir du type MIME ou de l’extension : évite le rejet de certains fichiers provenant du sélecteur Android.

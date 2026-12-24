@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 5.2/, 'The visible application version must match the V4.8 release');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v52/, 'The PWA cache must be renewed for V4.8');
+assert.match(html, /VERSION 5.3/, 'The visible application version must match the V4.8 release');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v53/, 'The PWA cache must be renewed for V4.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
@@ -47,3 +47,7 @@ assert.match(script, /finish==='MAX_TOKENS'/, 'Truncated Gemini responses must b
 assert.match(script, /if\(!mapped.length\)throw Error\('Aucun exercice exploitable détecté/, 'Empty or unusable AI extraction must not be marked as successful');
 assert.match(script, /if\(!isVideoFile\(file\)&&!isSheetFile\(file\)\)/, 'Queue validation must use normalized MIME types');
 assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
+
+assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
+assert.match(script, /La vidéo enregistrée ne correspond pas au fichier source/, 'Video blobs must be read back and verified');
+assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
