@@ -1,5 +1,12 @@
 # Prépa Physique Studio
 
+## Version 5.0 – vérification des écritures de la file d’import
+
+- Chaque modification d’un élément de la file (ajout, passage en traitement, réussite, erreur, pause ou reprise) est relue depuis IndexedDB avant que l’application considère l’écriture confirmée.
+- Si la relecture ne retrouve pas le bon statut ou la bonne version de l’élément, l’opération remonte une erreur explicite au lieu d’annoncer un enregistrement réussi.
+- Les fichiers sources restent dans la file et peuvent être récupérés après fermeture ou rechargement ; les fiches IA en attente et les exercices déjà validés restent dans leurs stockages séparés.
+- Cache PWA renouvelé en V50.
+
 ## Version 4.9 – reprise des imports sans doublons
 
 - Chaque fiche issue d’un fichier conserve l’identifiant stable du travail d’import.
