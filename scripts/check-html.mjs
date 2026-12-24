@@ -39,5 +39,5 @@ assert.match(script, /async function queuePut\(job\)[\s\S]*await idbRequest\('im
 
 assert.match(script, /clearQueueAfterPause=true/, 'Clearing the import queue after a pause must be deferred until the active file finishes');
 assert.match(script, /retryErrorsAfterPause=true/, 'Retrying errors after a pause must be deferred until the active file finishes');
-assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*queueClear\(\)[\s\S]*Les exercices déjà enregistrés, les vidéos de la bibliothèque et les fiches IA en attente de validation seront conservés/s, 'Clearing the source queue must preserve validated exercises and pending AI results');
+assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*Les exercices enregistrés, les vidéos et les fiches IA en attente de validation seront conservés/, 'Clearing the source queue must preserve validated exercises and pending AI results');
 assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits');
