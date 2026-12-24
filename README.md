@@ -1,5 +1,15 @@
 # Prépa Physique Studio
 
+## Version 5.2 – validation stricte et reprise des imports
+
+- Reconnaissance des PDF et images à partir du type MIME ou de l’extension : évite le rejet de certains fichiers provenant du sélecteur Android.
+- Contrôle de la réponse Gemini : une réponse vide, tronquée, mal formée ou sans exercice exploitable ne peut plus être marquée comme terminée.
+- Récupération des réponses JSON entourées de texte ou de balises de code lorsque le contenu reste valide.
+- Tentative de nommage à partir de la description, de l’objectif ou des groupes musculaires lorsqu’un titre manque.
+- Reprise automatique limitée des erreurs réseau et des erreurs serveur temporaires ; les erreurs de clé ou de quota ne sont pas relancées en boucle.
+- Délai maximal de 90 secondes par appel : le fichier reste récupérable si Gemini ne répond pas.
+- Cache PWA renouvelé en V52.
+
 ## Version 5.1 – commandes disponibles après mise en pause
 
 - Après une demande de pause, les commandes « Relancer les erreurs » et « Vider la file » deviennent accessibles sans interrompre brutalement le fichier en cours.

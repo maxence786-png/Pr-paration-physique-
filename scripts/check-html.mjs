@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 5.1/, 'The visible application version must match the V4.8 release');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v51/, 'The PWA cache must be renewed for V4.8');
+assert.match(html, /VERSION 5.2/, 'The visible application version must match the V4.8 release');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v52/, 'The PWA cache must be renewed for V4.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
@@ -41,3 +41,9 @@ assert.match(script, /clearQueueAfterPause=true/, 'Clearing the import queue aft
 assert.match(script, /retryErrorsAfterPause=true/, 'Retrying errors after a pause must be deferred until the active file finishes');
 assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*Les exercices enregistrés, les vidéos et les fiches IA en attente de validation seront conservés/, 'Clearing the source queue must preserve validated exercises and pending AI results');
 assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits');
+
+assert.match(script, /function getImportMimeType\(file\)/, 'PDF and image MIME types must fall back to file extensions');
+assert.match(script, /finish==='MAX_TOKENS'/, 'Truncated Gemini responses must be rejected');
+assert.match(script, /if\(!mapped.length\)throw Error\('Aucun exercice exploitable détecté/, 'Empty or unusable AI extraction must not be marked as successful');
+assert.match(script, /if\(!isVideoFile\(file\)&&!isSheetFile\(file\)\)/, 'Queue validation must use normalized MIME types');
+assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
