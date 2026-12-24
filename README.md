@@ -1,5 +1,13 @@
 # Prépa Physique Studio
 
+## Version 5.4 – file d’import résistante aux erreurs
+
+- Une erreur de sauvegarde sur un fichier ne bloque plus le traitement des fichiers suivants.
+- Les écritures de passage en traitement et de résultat sont isolées par fichier ; si une confirmation échoue, le fichier reste récupérable à la prochaine ouverture.
+- L’actualisation du compteur ne peut plus interrompre toute la file.
+- Le bilan distingue les fichiers en attente, en erreur et encore à récupérer après une écriture non confirmée.
+- Cache PWA renouvelé en V54.
+
 ## Version 5.3 – intégrité des fichiers et stockage vidéo
 
 - La mise en file vérifie désormais la présence et la taille du fichier source après écriture IndexedDB, pas seulement les métadonnées de la tâche.
