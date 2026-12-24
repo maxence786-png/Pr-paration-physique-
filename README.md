@@ -313,3 +313,13 @@ Ces améliorations réutilisent les fiches déjà enregistrées : aucune ressais
 - Ce verrou est une protection d'interface locale, pas une authentification forte.
 - Le projet reste une PWA statique, sans Firebase ni Supabase ; publications EPS transférées par fichier JSON et productions élèves par fichiers.
 - Migration compatible : les anciennes sauvegardes conservent leurs données. Les parcours et séances de souplesse sont sauvegardés.
+
+
+## Version 6.1 – extraction de plusieurs exercices depuis plusieurs documents
+
+- Sélection simultanée de plusieurs PDF et photos depuis le même import.
+- Chaque document est analysé individuellement afin d'éviter de mélanger les sources et de faciliter la reprise en cas d'erreur.
+- L'analyse demande explicitement de parcourir toutes les pages et de créer une fiche distincte pour chaque exercice visible, y compris lorsque plusieurs exercices figurent sur une seule photo ou une seule page.
+- Les exercices issus de tous les documents sont regroupés dans l'écran de vérification, avec une répartition par document source.
+- Chaque exercice conserve sa propre case à cocher et ses champs modifiables : l'utilisateur peut enregistrer certains exercices sans ajouter les autres.
+- Les vidéos restent stockées localement et ne sont pas envoyées à Gemini.
