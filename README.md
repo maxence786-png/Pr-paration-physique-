@@ -1,5 +1,15 @@
 # Prépa Physique Studio
 
+## Version 6.0 – stabilisation globale de l’import massif
+
+- V5.6 : la clé anti-doublon utilise le type MIME normalisé ; un même fichier Android ne crée plus une seconde entrée simplement parce que son sélecteur fournit un type vide.
+- V5.7 : chaque fichier d’une sélection massive est mis en file indépendamment. Un fichier invalide ou une erreur d’écriture n’empêche pas les autres d’être enregistrés et traités.
+- V5.8 : contrôle préventif de l’espace local lorsque le navigateur fournit son estimation ; les imports trop volumineux sont signalés avant la copie, sans bloquer les autres fichiers. Vérification également avant le stockage final d’une vidéo.
+- V5.9 : le tableau de file affiche les tâches en cours / à récupérer et le cumul des tentatives, en plus des états en attente, terminés et en erreur.
+- V6.0 : contrôles statiques renforcés sur les clés anti-doublon, les échecs partiels, la capacité de stockage et la continuité du traitement.
+- Cache PWA renouvelé en V60.
+
+
 ## Version 5.5 – reprise après interruption renforcée
 
 - La récupération des tâches restées en cours est désormais isolée fichier par fichier : une écriture qui échoue ne bloque plus les autres reprises.

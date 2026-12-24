@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 5.5/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v55/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.0/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v60/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previousPending;throw Error/,
@@ -45,7 +45,7 @@ assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\
 assert.match(script, /function getImportMimeType\(file\)/, 'PDF and image MIME types must fall back to file extensions');
 assert.match(script, /finish==='MAX_TOKENS'/, 'Truncated Gemini responses must be rejected');
 assert.match(script, /if\(!mapped.length\)throw Error\('Aucun exercice exploitable détecté/, 'Empty or unusable AI extraction must not be marked as successful');
-assert.match(script, /if\(!isVideoFile\(file\)&&!isSheetFile\(file\)\)/, 'Queue validation must use normalized MIME types');
+assert.match(script, /const video=isVideoFile\(file\),sheet=isSheetFile\(file\),mime=getImportMimeType\(file\)/, 'Queue validation must use normalized MIME types');
 assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
 
 assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
@@ -58,3 +58,11 @@ assert.match(script, /processing=latest\.filter\(j=>j\.status==='processing'\)\.
 
 assert.match(script, /async function recoverAIImportQueue\(\)[\s\S]*failed=\[\][\s\S]*Récupération partielle/, 'Queue recovery must isolate per-item write failures and report unresolved items');
 assert.match(script, /async function retryAIImportErrors\(\)[\s\S]*failed=\[\][\s\S]*try\{await queuePut\(j\);n\+\+\}catch\(e\)/, 'Retrying errors must continue after an individual queue write failure');
+
+assert.match(script, /function importFileKey\(file\)[\s\S]*getImportMimeType\(file\)/, 'Import deduplication keys must use normalized MIME types');
+assert.match(script, /async function enqueueImportFiles\(files\)[\s\S]*failed=\[\][\s\S]*catch\(e\)\{failed\.push\(file\.name/, 'Bulk enqueue must isolate invalid or failed files and continue with the rest');
+assert.match(script, /async function ensureImportStorage\(size,label\)[\s\S]*navigator\.storage\?\.estimate/, 'Import must check available local storage when the browser supports it');
+assert.match(script, /await ensureImportStorage\(job\.size,job\.name\);const meta=await storeVideoAsset/, 'Video storage must check capacity before copying a queued video');
+assert.match(script, /counts\.processing\+' en cours \/ à récupérer/, 'Queue status must expose processing items');
+assert.match(script, /tentative.*cumulée/, 'Queue status must expose cumulative attempts');
+assert.match(script, /r\.failed\.length[\s\S]*processAIImportQueue\(\)/, 'Successful files must continue processing even when other selected files fail');
