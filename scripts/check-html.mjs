@@ -52,7 +52,7 @@ assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blo
 assert.match(script, /La vidéo enregistrée ne correspond pas au fichier source/, 'Video blobs must be read back and verified');
 assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
 
-assert.match(script, /async function processAIImportQueue\(\)[\s\S]*try\{await queuePut\(job\)\}catch\(e\)\{errors\+\+;[\s\S]*continue\}/, 'A failed per-file processing-state write must not stop later queue items');
+assert.match(script, /async function processAIImportQueue\(\)[\s\S]*async function handleJob\(job\)[\s\S]*catch\(e\)\{errors\+\+;[\s\S]*return\}/, 'A failed per-file processing-state write must not stop later queue items');
 assert.match(script, /Résultat de '\+job\.name\+' non confirmé dans la file/, 'Unconfirmed final queue writes must be reported while preserving recoverability');
 assert.match(script, /processing=latest\.filter\(j=>j\.status==='processing'\)\.length/, 'The final queue summary must expose files requiring recovery');
 
@@ -67,7 +67,10 @@ assert.match(script, /counts\.processing\+' en cours \/ à récupérer/, 'Queue 
 assert.match(script, /tentative.*cumulée/, 'Queue status must expose cumulative attempts');
 assert.match(script, /r\.failed\.length[\s\S]*processAIImportQueue\(\)/, 'Successful files must continue processing even when other selected files fail');
 
-assert.match(script, /Sélection multiple possible : ajoute plusieurs PDF et photos en une fois/, 'The import UI must explain multi-document selection and individual exercise review');
+assert.match(html, /Sélection multiple possible : ajoute plusieurs PDF et photos en une fois/, 'The import UI must explain multi-document selection and individual exercise review');
 assert.match(script, /ne regroupe jamais plusieurs exercices dans une seule fiche/, 'AI extraction must request one distinct result per exercise');
 assert.match(script, /sourceCounts=arr\.reduce/, 'The review screen must report exercise counts by source document');
-assert.match(script, /Chaque exercice est modifiable et peut être coché séparément/, 'The review screen must explain per-exercise selection');
+assert.match(script, /Voir la fiche et modifier les détails/, 'The review screen must keep full exercise details collapsed until requested');
+assert.match(script, /Tout cocher/, 'The review screen must support selecting all extracted exercises');
+assert.match(script, /sourceDocs/, 'Original PDF and image sources must be retained for later preview');
+assert.match(script, /await Promise\.all\(\[worker\(\),worker\(\)\]\)/, 'The import queue must process up to two documents concurrently');
