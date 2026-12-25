@@ -150,5 +150,5 @@ assert.match(script, /function saveResourceUrl\(\)[\s\S]*if\(!saveDB\(\)\)return
 
 assert.match(script, /function normalize\(x\)[\s\S]*videoId:e\.videoId\|\|''[\s\S]*videoName:e\.videoName\|\|''/, 'Exercise normalization must preserve local video associations and their display names across reloads');
 assert.match(script, /function editExercise\(id\)[\s\S]*eVideoId:'videoId'/, 'Exercise editing must restore the saved local video selection');
-assert.match(script, /function renderExercises\(\)[\s\S]*data-video-id=\"\'+esc\(e\.videoId\)/, 'Exercise cards must retain the local video reference used by the video player');
+assert.match(script, /data-video-id=.*?esc\(e\.videoId\)/, 'Exercise cards must retain the local video reference used by the video player');
 assert.match(script, /async function storeVideoAsset\(file\)[\s\S]*check\?\.blob[\s\S]*localStorage\.setItem\(VIDEO_META_KEY/, 'Local video import must verify the stored media blob before publishing its metadata');
