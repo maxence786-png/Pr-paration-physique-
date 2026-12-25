@@ -302,7 +302,7 @@ async function confirmAIImports(){
   const names=new Set(db.exercises.map(e=>normalizeImportKey(e.name))),toAdd=[];let duplicates=0;
   selected.forEach(e=>{const k=normalizeImportKey(e.name);if(!k||names.has(k)){duplicates++;return}names.add(k);toAdd.push({...e,id:uid(),url:e.url||'',contexts:Array.isArray(e.contexts)&&e.contexts.length?e.contexts:['EPS','Wukong','Personnel']})});
   if(!toAdd.length){if(status)status.textContent='Aucun nouvel exercice à enregistrer : '+duplicates+' doublon(s) détecté(s). Les fiches analysées restent disponibles.';return}
-  const previous=db.exercises,previousPending=window.pendingAIImports.slice(),pendingRaw=localStorage.getItem(PENDING_IMPORT_KEY);
+  const previous=db.exercises,previousPending=window.pendingAIImports.slice(),pendingRaw=localStorage.getItem(PENDING_IMPORT_KEY),previousDbRaw=localStorage.getItem(NEWKEY);
   db.exercises=[...previous,...toAdd];
   try{
    // Libère temporairement la copie des résultats IA : elle occupait le même quota local que la bibliothèque.
@@ -319,7 +319,7 @@ async function confirmAIImports(){
    // Transaction atomique : si les fiches restantes ne peuvent pas être sauvegardées,
    // annule aussi l'ajout à la bibliothèque et restaure la file IA d'origine.
    db.exercises=previous;
-   try{localStorage.removeItem(NEWKEY)}catch(rollbackError){}
+   try{if(previousDbRaw===null)localStorage.removeItem(NEWKEY);else localStorage.setItem(NEWKEY,previousDbRaw)}catch(rollbackError){}
    try{await savePendingAI(previousPending);if(pendingRaw!==null)localStorage.setItem(PENDING_IMPORT_KEY,pendingRaw)}catch(restoreError){}
    window.pendingAIImports=previousPending;
    throw Error('Espace insuffisant pour conserver les autres fiches. Aucun exercice n’a été ajouté : libère de l’espace puis recommence.');
