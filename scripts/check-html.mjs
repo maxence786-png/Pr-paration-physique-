@@ -133,3 +133,5 @@ assert.match(script, /async function importEPSSubmissions\(event\)[\s\S]*localSt
 assert.match(script, /if\(!added\.every\(x=>ids\.has\(x\.submissionId\)\)\)throw Error/, 'EPS submission import must not report success unless every added submission is stored');
 assert.match(script, /Suppression non confirmée[\s\S]*renderEPSSubmissions\(\)/, 'EPS submission deletion must verify storage and restore the previous snapshot on failure');
 assert.match(script, /saved\+' production\(s\) enregistrée\(s\) et vérifiée\(s\)'/, 'EPS submission import feedback must report only verified saved records');
+
+assert.match(script, /function saveEPSConfig\(\)[\s\S]*const previous=db\.epsConfigs\.slice\(\)[\s\S]*if\(!saveDB\(\)\)\{db\.epsConfigs=previous;renderAll\(\)/, 'EPS activity configuration must roll back and not report success when local persistence fails');
