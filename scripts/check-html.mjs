@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.23/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v623/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.24/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v624/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -179,3 +179,7 @@ assert.match(script, /sourceDocKey:\(db\.exercises\.find\(x=>x\.id===id\)\|\|\{\
 assert.match(script, /Voir le document source/, 'The exercise library must expose its retained source document');
 assert.match(script, /async function cleanupUnusedSourceDocs\(\)/, 'Unused source documents must be safely pruned');
 assert.match(script, /queue\.forEach\(j=>\{if\(j\.kind!==\x27video\x27&&j\.key\)used\.add\(j\.key\)\}\)/, 'Source cleanup must preserve queued source documents');
+
+assert.match(script, /async function reconcileVideoCatalog\(\)/, 'The video catalogue must be recoverable from IndexedDB media records');
+assert.match(script, /idbRequest\('videos','readonly',st=>st\.getAll\(\)\)/, 'Video catalogue recovery must read actual stored video blobs');
+assert.match(script, /reconcileVideoCatalog\(\)\.then\(\(\)=>\{renderVideoSelect\(\);renderExercises\(\)\}\)/, 'Video catalogue recovery must run on application startup');
