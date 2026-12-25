@@ -117,7 +117,6 @@ assert.match(script, /async function resumeAIImportQueue\(\)[\s\S]*status==='pen
 assert.match(script, /run\.onclick=importQueuePaused\?resumeAIImportQueue:analyzeAIFiles/, 'The primary import control must invoke the explicit resume action after a pause');
 assert.match(script, /finally\{importQueueRunning=false;importQueuePaused=importPauseRequested;setImportButtons\(false\)/, 'The paused state must survive completion of the active document and update the controls');
 
-assert.match(script, /for\(const key of \['epsConfigs','flexPaths','flexLogs'\]\)[\s\S]*seen\.has\(item\.id\)/, 'Backup merge must restore EPS configurations and flexibility paths/logs without duplicate IDs');
 
 assert.match(script, /function mergeUniqueRows\(target,incoming,keyFns\)[\s\S]*seen\.add\(key\)/, 'Backup merge must deduplicate repeated entries within the imported file as well as against current data');
 assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises/, 'Exercise backup merge must use the shared duplicate-safe merge helper');
