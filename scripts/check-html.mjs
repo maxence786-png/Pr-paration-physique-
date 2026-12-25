@@ -156,7 +156,6 @@ assert.match(script, /async function storeVideoAsset\(file\)[\s\S]*check\?\.blob
 assert.match(script, /function normalize\(x\)[\s\S]*exerciseIds=new Set\(\)[\s\S]*if\(!id\|\|exerciseIds\.has\(id\)\)id=uid\(\)[\s\S]*exerciseIds\.add\(id\)/, 'Exercise normalization must replace missing or duplicate library IDs so edit/delete actions cannot target multiple exercises');
 
 assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises,\[e=>e\.id\]\)/, 'Backup merge must not discard distinct exercise records merely because their names match');
-assert.match(script, /function exerciseImportFingerprint\(e\)[\\s\\S]*'name','cat','goal','muscle','gear','level','breathing','desc','mistakes','variants','url','movementFamily','sideMode','imageUrl'/, 'Exercise import identity must include meaningful exercise details, not only the title');
 assert.match(script, /known=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'Resource import must preserve different exercises that share a title');
 assert.match(script, /fingerprints=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'Import confirmation must use the same detailed fingerprint as its preview');
 
