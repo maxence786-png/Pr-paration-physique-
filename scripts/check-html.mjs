@@ -97,7 +97,7 @@ assert.match(script, /async function queueClearAndVerify\(\).*remaining\.length/
 assert.match(script, /clearQueueAfterPause=true;importPauseRequested=true/, 'Clear while processing must request a safe stop and then clear without requiring a separate pause');
 assert.match(script, /Échec du vidage/, 'Queue clear failures must be visible to the user');
 
-assert.match(script, /function enforceExerciseClassification[\s\S]*jambes\? au mur[\s\S]*e\.cat='Étirement'[\s\S]*e\.movementFamily='static_stretch'/, 'Known legs-up-the-wall variants must be deterministically classified as a static stretch');
+assert.match(script, /function enforceExerciseClassification[\s\S]*jambes\?aumur[\s\S]*e\.cat='Étirement'[\s\S]*e\.movementFamily='static_stretch'/, 'Known legs-up-the-wall variants must be deterministically classified as a static stretch after name normalization');
 assert.match(script, /if\(clear\)\{clear\.disabled=false;clear\.removeAttribute\('aria-disabled'\)/, 'The clear-queue control must remain enabled and accessible while imports are running');
 
 assert.match(script, /if\(clearQueueAfterPause\)[\s\S]*queueClearAndVerify\(\)[\s\S]*window\.pendingAIImports=\[\][\s\S]*persistPendingAI\(\)[\s\S]*File d’import et fiches IA en attente vidées/, 'Deferred queue clearing after an active import must also remove pending AI review cards');
