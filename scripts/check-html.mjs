@@ -135,3 +135,6 @@ assert.match(script, /Suppression non confirmée[\s\S]*renderEPSSubmissions\(\)/
 assert.match(script, /saved\+' production\(s\) enregistrée\(s\) et vérifiée\(s\)'/, 'EPS submission import feedback must report only verified saved records');
 
 assert.match(script, /function saveEPSConfig\(\)[\s\S]*const previous=db\.epsConfigs\.slice\(\)[\s\S]*if\(!saveDB\(\)\)\{db\.epsConfigs=previous;renderAll\(\)/, 'EPS activity configuration must roll back and not report success when local persistence fails');
+
+assert.match(script, /const previous=db\.exercises,previousPending=window\.pendingAIImports\.slice\(\),pendingRaw=localStorage\.getItem\(PENDING_IMPORT_KEY\),previousDbRaw=localStorage\.getItem\(NEWKEY\)/, 'Exercise import confirmation must snapshot the existing database before attempting a multi-store save');
+assert.match(script, /if\(previousDbRaw===null\)localStorage\.removeItem\(NEWKEY\);else localStorage\.setItem\(NEWKEY,previousDbRaw\)/, 'A failed pending-import write must restore the previous database instead of deleting the existing local data');
