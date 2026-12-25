@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.9/, 'The visible application version must match V6.8');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v69/, 'The PWA cache must be renewed for V6.8');
+assert.match(html, /VERSION 6.10/, 'The visible application version must match V6.8');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v610/, 'The PWA cache must be renewed for V6.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -118,3 +118,9 @@ assert.match(script, /run\.onclick=importQueuePaused\?resumeAIImportQueue:analyz
 assert.match(script, /finally\{importQueueRunning=false;importQueuePaused=importPauseRequested;setImportButtons\(false\)/, 'The paused state must survive completion of the active document and update the controls');
 
 assert.match(script, /for\(const key of \['epsConfigs','flexPaths','flexLogs'\]\)[\s\S]*seen\.has\(item\.id\)/, 'Backup merge must restore EPS configurations and flexibility paths/logs without duplicate IDs');
+
+assert.match(script, /function mergeUniqueRows\(target,incoming,keyFns\)[\s\S]*seen\.add\(key\)/, 'Backup merge must deduplicate repeated entries within the imported file as well as against current data');
+assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises/, 'Exercise backup merge must use the shared duplicate-safe merge helper');
+assert.match(script, /if\(!saveDB\(\)\)\{db=previous;renderAll\(\)/, 'Failed backup persistence must roll back in-memory state');
+assert.match(script, /async function clearAll\(\)[\s\S]*database\.transaction\(stores,'readwrite'\)[\s\S]*VIDEO_META_KEY[\s\S]*PENDING_IMPORT_KEY[\s\S]*prepaPhysiqueTeacherPinHash/, 'Full reset must clear IndexedDB media/import stores and local application settings');
+assert.match(html, /Tout effacer \(données et médias\)/, 'The destructive reset control must describe its full scope');
