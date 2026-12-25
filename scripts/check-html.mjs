@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.13/, 'The visible application version must match V6.8');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v613/, 'The PWA cache must be renewed for V6.8');
+assert.match(html, /VERSION 6.14/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v614/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -147,3 +147,8 @@ assert.match(script, /function savePerformance\(\)[\s\S]*if\(!saveDB\(\)\)return
 assert.match(script, /function saveFlexPathStage\(\)[\s\S]*if\(!saveDB\(\)\)return;document\.querySelectorAll\('\.flexPathPick'\)/, 'Flexibility path selections must remain checked when persistence fails');
 assert.match(script, /function confirmImports\(\)[\s\S]*if\(!saveDB\(\)\)return;window\.pendingImports=\[\]/, 'Legacy import results must remain pending when persistence fails');
 assert.match(script, /function saveResourceUrl\(\)[\s\S]*if\(!saveDB\(\)\)return;document\.getElementById\('resourceUrl'\)\.value=''/, 'Resource URL fields must remain intact when persistence fails');
+
+assert.match(script, /function normalize\(x\)[\s\S]*videoId:e\.videoId\|\|''[\s\S]*videoName:e\.videoName\|\|''/, 'Exercise normalization must preserve local video associations and their display names across reloads');
+assert.match(script, /function editExercise\(id\)[\s\S]*eVideoId:'videoId'/, 'Exercise editing must restore the saved local video selection');
+assert.match(script, /data-video-id=.*?esc\(e\.videoId\)/, 'Exercise cards must retain the local video reference used by the video player');
+assert.match(script, /async function storeVideoAsset\(file\)[\s\S]*check\?\.blob[\s\S]*localStorage\.setItem\(VIDEO_META_KEY/, 'Local video import must verify the stored media blob before publishing its metadata');
