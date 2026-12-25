@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.7/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v67/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.8/, 'The visible application version must match V6.8');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v68/, 'The PWA cache must be renewed for V6.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -40,7 +40,7 @@ assert.match(script, /async function queuePut\(job\)[\s\S]*await idbRequest\('im
 assert.match(script, /clearQueueAfterPause=true/, 'Clearing the import queue after a pause must be deferred until the active file finishes');
 assert.match(script, /retryErrorsAfterPause=true/, 'Retrying errors after a pause must be deferred until the active file finishes');
 assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*window\.pendingAIImports=\[\][\s\S]*persistPendingAI\(\)[\s\S]*Les exercices déjà enregistrés sont conservés/, 'Clearing the queue must also clear pending AI review results while preserving saved library exercises');
-assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits');
+assert.match(script, /finally\{importQueueRunning=false;importQueuePaused=importPauseRequested;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits while preserving pause state');
 
 assert.match(script, /function getImportMimeType\(file\)/, 'PDF and image MIME types must fall back to file extensions');
 assert.match(script, /finish==='MAX_TOKENS'/, 'Truncated Gemini responses must be rejected');
@@ -73,7 +73,7 @@ assert.match(script, /sourceCounts=arr\.reduce/, 'The review screen must report 
 assert.match(script, /Voir la fiche et modifier les détails/, 'The review screen must keep full exercise details collapsed until requested');
 assert.match(script, /Tout cocher/, 'The review screen must support selecting all extracted exercises');
 assert.match(script, /sourceDocs/, 'Original PDF and image sources must be retained for later preview');
-assert.match(script, /await Promise\.all\(\[worker\(\),worker\(\)\]\)/, 'The import queue must process up to two documents concurrently');
+assert.match(script, /await worker\(\)/, 'The import queue must process one document at a time to limit Gemini quota failures');
 
 assert.match(script, /researchNeeded:x\.researchNeeded===true/, 'Image-only imports must trigger web research only when the visual analysis requests it');
 assert.match(script, /googleSearch:\{\}/, 'Image-only research must use Gemini Google Search grounding');
@@ -104,3 +104,15 @@ assert.match(script, /if\(clearQueueAfterPause\)[\s\S]*queueClearAndVerify\(\)[\
 
 assert.match(script, /function enforceExerciseClassification[\s\S]*staticstretch[\s\S]*mobilitydynamic[\s\S]*corestability[\s\S]*strengthening/, 'Classification must normalize common French and English category/family aliases into canonical categories');
 assert.match(script, /e\.cat='Étirement';e\.movementFamily='static_stretch'/, 'Static stretch aliases must map to the canonical stretch category and movement family');
+
+assert.match(script, /await worker\(\)/, 'Bulk AI import must process one document at a time to avoid concurrent Gemini quota failures');
+assert.match(script, /Détail des fichiers en erreur/, 'The queue must show each failed source and a concise reason');
+assert.match(script, /un document à la fois pour préserver le quota Gemini/, 'Import progress must accurately describe sequential processing');
+
+assert.match(script, /importQueuePaused\?\'Reprendre l’analyse\'/, 'Paused imports must expose a clear resume action');
+assert.match(script, /importQueuePaused=importPauseRequested/, 'Pause state must survive queue finalization until resumed');
+assert.match(script, /async function pauseAIImportQueue\(\)\{if\(!importQueueRunning\)return/, 'Pause action must not strand the queue when it is already stopped');
+
+assert.match(script, /async function resumeAIImportQueue\(\)[\s\S]*status==='pending'[\s\S]*processAIImportQueue\(\)/, 'The resume action must restart pending documents without re-enqueueing completed files');
+assert.match(script, /run\.onclick=importQueuePaused\?resumeAIImportQueue:analyzeAIFiles/, 'The primary import control must invoke the explicit resume action after a pause');
+assert.match(script, /finally\{importQueueRunning=false;importQueuePaused=importPauseRequested;setImportButtons\(false\)/, 'The paused state must survive completion of the active document and update the controls');
