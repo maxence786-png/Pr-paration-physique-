@@ -124,7 +124,7 @@ assert.match(script, /if\(!saveDB\(\)\)\{db=previous;renderAll\(\)/, 'Failed bac
 assert.match(script, /async function clearAll\(\)[\s\S]*database\.transaction\(stores,'readwrite'\)[\s\S]*VIDEO_META_KEY[\s\S]*PENDING_IMPORT_KEY[\s\S]*prepaPhysiqueTeacherPinHash/, 'Full reset must clear IndexedDB media/import stores and local application settings');
 assert.match(html, /Tout effacer \(données et médias\)/, 'The destructive reset control must describe its full scope');
 
-assert.match(script, /function saveDB\(\)[\s\S]*renderAll\(\);return true[\s\S]*return false/, 'saveDB must report persistence success or failure so restore can roll back safely');
+assert.match(script, /function saveDB\(\)[\s\S]*localStorage\.getItem\(NEWKEY\)!==serialized[\s\S]*return true[\s\S]*return false/, 'saveDB must verify durable local persistence and report success or failure');
 assert.match(script, /function pauseTimer\(\)[\s\S]*timerFlexMeta\.activeSeconds[\s\S]*timerFlexMeta\.activeSince=null/, 'Pausing a flexibility timer must accumulate active time and exclude paused time');
 assert.match(script, /if\(timerFlexMeta&&!timerFlexMeta\.activeSince\)timerFlexMeta\.activeSince=Date\.now\(\)/, 'Resuming a flexibility timer must restart active-time measurement');
 assert.match(script, /function resetTimer\(\)[\s\S]*activeSeconds=0[\s\S]*activeSince=null/, 'Resetting a flexibility timer must reset its elapsed-time measurement');
