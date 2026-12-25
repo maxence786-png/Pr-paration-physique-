@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.24/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v624/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.25/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v625/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -183,3 +183,6 @@ assert.match(script, /queue\.forEach\(j=>\{if\(j\.kind!==\x27video\x27&&j\.key\)
 assert.match(script, /async function reconcileVideoCatalog\(\)/, 'The video catalogue must be recoverable from IndexedDB media records');
 assert.match(script, /idbRequest\('videos','readonly',st=>st\.getAll\(\)\)/, 'Video catalogue recovery must read actual stored video blobs');
 assert.match(script, /reconcileVideoCatalog\(\)\.then\(\(\)=>\{renderVideoSelect\(\);renderExercises\(\)\}\)/, 'Video catalogue recovery must run on application startup');
+
+assert.match(script, /then\(async\(\)=>\{renderAIImportReview\(\);await cleanupUnusedSourceDocs\(\);renderAIQueueStatus\(\)\}\)/, 'Unused source documents must be pruned after queue recovery on startup');
+assert.match(script, /await cleanupUnusedSourceDocs\(\);await renderAIQueueStatus\('File et fiches en attente vidées'\)/, 'Clearing the AI queue must also prune unreferenced source documents');
