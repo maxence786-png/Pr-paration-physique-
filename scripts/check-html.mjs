@@ -162,3 +162,7 @@ assert.match(script, /fingerprints=new Set\(db\.exercises\.map\(exerciseImportFi
 assert.ok(script.includes('function exerciseImportFingerprint(e)'), 'Exercise import identity must include meaningful exercise details, not only the title');
 assert.ok(script.includes('known=new Set(db.exercises.map(exerciseImportFingerprint))'), 'Resource import must preserve different exercises that share a title');
 assert.ok(script.includes('fingerprints=new Set(db.exercises.map(exerciseImportFingerprint))'), 'Import confirmation must use the same detailed fingerprint as its preview');
+
+assert.match(script, /async function recoverAIImportQueue\(\)[\s\S]*hasRecoverable=q\.some\(j=>j\.status==='pending'\|\|j\.status==='processing'\);importQueuePaused=hasRecoverable;setImportButtons\(false\)/, 'Reload recovery must restore the resume action whenever queued work remains');
+assert.match(script, /async function resumeAIImportQueue\(\)\{if\(importQueueRunning\)return;await pendingAIReady/, 'Resuming the queue must wait for pending AI data initialization');
+assert.match(html, /Les vidéos sont stockées localement[\s\S]*sélectionne manuellement la vidéo/, 'Import guidance must explain explicit video association instead of promising name-based matching');
