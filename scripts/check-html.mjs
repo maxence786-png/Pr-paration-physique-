@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.15/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v615/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.16/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v616/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -154,3 +154,5 @@ assert.match(script, /data-video-id=.*?esc\(e\.videoId\)/, 'Exercise cards must 
 assert.match(script, /async function storeVideoAsset\(file\)[\s\S]*check\?\.blob[\s\S]*localStorage\.setItem\(VIDEO_META_KEY/, 'Local video import must verify the stored media blob before publishing its metadata');
 
 assert.match(script, /function normalize\(x\)[\s\S]*exerciseIds=new Set\(\)[\s\S]*if\(!id\|\|exerciseIds\.has\(id\)\)id=uid\(\)[\s\S]*exerciseIds\.add\(id\)/, 'Exercise normalization must replace missing or duplicate library IDs so edit/delete actions cannot target multiple exercises');
+
+assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises,\[e=>e\.id\]\)/, 'Backup merge must not discard distinct exercise records merely because their names match');
