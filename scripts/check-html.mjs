@@ -40,7 +40,7 @@ assert.match(script, /async function queuePut\(job\)[\s\S]*await idbRequest\('im
 assert.match(script, /clearQueueAfterPause=true/, 'Clearing the import queue after a pause must be deferred until the active file finishes');
 assert.match(script, /retryErrorsAfterPause=true/, 'Retrying errors after a pause must be deferred until the active file finishes');
 assert.match(script, /async function clearAIImportQueue\(\)[\s\S]*window\.pendingAIImports=\[\][\s\S]*persistPendingAI\(\)[\s\S]*Les exercices déjà enregistrés sont conservés/, 'Clearing the queue must also clear pending AI review results while preserving saved library exercises');
-assert.match(script, /finally\{importQueueRunning=false;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits');
+assert.match(script, /finally\{importQueueRunning=false;importQueuePaused=importPauseRequested;setImportButtons\(false\);if\(clearQueueAfterPause\)/, 'Deferred queue actions must run after the active import exits while preserving pause state');
 
 assert.match(script, /function getImportMimeType\(file\)/, 'PDF and image MIME types must fall back to file extensions');
 assert.match(script, /finish==='MAX_TOKENS'/, 'Truncated Gemini responses must be rejected');
@@ -73,7 +73,7 @@ assert.match(script, /sourceCounts=arr\.reduce/, 'The review screen must report 
 assert.match(script, /Voir la fiche et modifier les détails/, 'The review screen must keep full exercise details collapsed until requested');
 assert.match(script, /Tout cocher/, 'The review screen must support selecting all extracted exercises');
 assert.match(script, /sourceDocs/, 'Original PDF and image sources must be retained for later preview');
-assert.match(script, /await Promise\.all\(\[worker\(\),worker\(\)\]\)/, 'The import queue must process up to two documents concurrently');
+assert.match(script, /await worker\(\)/, 'The import queue must process one document at a time to limit Gemini quota failures');
 
 assert.match(script, /researchNeeded:x\.researchNeeded===true/, 'Image-only imports must trigger web research only when the visual analysis requests it');
 assert.match(script, /googleSearch:\{\}/, 'Image-only research must use Gemini Google Search grounding');
