@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.25/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v625/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.26/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v626/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -186,3 +186,7 @@ assert.match(script, /reconcileVideoCatalog\(\)\.then\(\(\)=>\{renderVideoSelect
 
 assert.match(script, /then\(async\(\)=>\{renderAIImportReview\(\);await cleanupUnusedSourceDocs\(\);renderAIQueueStatus\(\)\}\)/, 'Unused source documents must be pruned after queue recovery on startup');
 assert.match(script, /await cleanupUnusedSourceDocs\(\);await renderAIQueueStatus\('File et fiches en attente vidées'\)/, 'Clearing the AI queue must also prune unreferenced source documents');
+
+assert.match(script, /mediaIncluded:false/, 'JSON backups must explicitly declare that media blobs are not included');
+assert.match(script, /Vidéos locales détectées/, 'Backup export must warn the user about local media before downloading');
+assert.match(script, /Fusionner uniquement les données structurées/, 'Merge restore must clearly warn that media are not imported');
