@@ -159,3 +159,7 @@ assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises,\[e=>
 assert.match(script, /function exerciseImportFingerprint\(e\)[\\s\\S]*'name','cat','goal','muscle','gear','level','breathing','desc','mistakes','variants','url','movementFamily','sideMode','imageUrl'/, 'Exercise import identity must include meaningful exercise details, not only the title');
 assert.match(script, /known=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'Resource import must preserve different exercises that share a title');
 assert.match(script, /fingerprints=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'Import confirmation must use the same detailed fingerprint as its preview');
+
+assert.ok(script.includes('function exerciseImportFingerprint(e)'), 'Exercise import identity must include meaningful exercise details, not only the title');
+assert.ok(script.includes('known=new Set(db.exercises.map(exerciseImportFingerprint))'), 'Resource import must preserve different exercises that share a title');
+assert.ok(script.includes('fingerprints=new Set(db.exercises.map(exerciseImportFingerprint))'), 'Import confirmation must use the same detailed fingerprint as its preview');
