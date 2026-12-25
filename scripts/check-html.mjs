@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.6/, 'The visible application version must match V5.4');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v66/, 'The PWA cache must be renewed for V5.4');
+assert.match(html, /VERSION 6.7/, 'The visible application version must match V5.4');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v67/, 'The PWA cache must be renewed for V5.4');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -97,7 +97,10 @@ assert.match(script, /async function queueClearAndVerify\(\).*remaining\.length/
 assert.match(script, /clearQueueAfterPause=true;importPauseRequested=true/, 'Clear while processing must request a safe stop and then clear without requiring a separate pause');
 assert.match(script, /Échec du vidage/, 'Queue clear failures must be visible to the user');
 
-assert.match(script, /function enforceExerciseClassification[\s\S]*jambes\? au mur[\s\S]*e\.cat='Étirement'[\s\S]*e\.movementFamily='static_stretch'/, 'Known legs-up-the-wall variants must be deterministically classified as a static stretch');
+assert.match(script, /function enforceExerciseClassification[\s\S]*jambes\?aumur[\s\S]*e\.cat='Étirement'[\s\S]*e\.movementFamily='static_stretch'/, 'Known legs-up-the-wall variants must be deterministically classified as a static stretch after name normalization');
 assert.match(script, /if\(clear\)\{clear\.disabled=false;clear\.removeAttribute\('aria-disabled'\)/, 'The clear-queue control must remain enabled and accessible while imports are running');
 
 assert.match(script, /if\(clearQueueAfterPause\)[\s\S]*queueClearAndVerify\(\)[\s\S]*window\.pendingAIImports=\[\][\s\S]*persistPendingAI\(\)[\s\S]*File d’import et fiches IA en attente vidées/, 'Deferred queue clearing after an active import must also remove pending AI review cards');
+
+assert.match(script, /function enforceExerciseClassification[\s\S]*staticstretch[\s\S]*mobilitydynamic[\s\S]*corestability[\s\S]*strengthening/, 'Classification must normalize common French and English category/family aliases into canonical categories');
+assert.match(script, /e\.cat='Étirement';e\.movementFamily='static_stretch'/, 'Static stretch aliases must map to the canonical stretch category and movement family');
