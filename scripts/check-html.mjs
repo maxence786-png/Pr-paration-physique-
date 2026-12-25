@@ -104,3 +104,7 @@ assert.match(script, /if\(clearQueueAfterPause\)[\s\S]*queueClearAndVerify\(\)[\
 
 assert.match(script, /function enforceExerciseClassification[\s\S]*staticstretch[\s\S]*mobilitydynamic[\s\S]*corestability[\s\S]*strengthening/, 'Classification must normalize common French and English category/family aliases into canonical categories');
 assert.match(script, /e\.cat='Étirement';e\.movementFamily='static_stretch'/, 'Static stretch aliases must map to the canonical stretch category and movement family');
+
+assert.match(script, /await worker\(\)/, 'Bulk AI import must process one document at a time to avoid concurrent Gemini quota failures');
+assert.match(script, /Détail des fichiers en erreur/, 'The queue must show each failed source and a concise reason');
+assert.match(script, /un document à la fois pour préserver le quota Gemini/, 'Import progress must accurately describe sequential processing');
