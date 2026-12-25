@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.20/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v620/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.21/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v621/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -166,3 +166,6 @@ assert.ok(script.includes('fingerprints=new Set(db.exercises.map(exerciseImportF
 assert.match(script, /async function recoverAIImportQueue\(\)[\s\S]*hasRecoverable=q\.some\(j=>j\.status==='pending'\|\|j\.status==='processing'\);importQueuePaused=hasRecoverable;setImportButtons\(false\)/, 'Reload recovery must restore the resume action whenever queued work remains');
 assert.match(script, /async function resumeAIImportQueue\(\)\{if\(importQueueRunning\)return;await pendingAIReady/, 'Resuming the queue must wait for pending AI data initialization');
 assert.match(html, /Les vidéos sont stockées localement[\s\S]*sélectionne manuellement la vidéo/, 'Import guidance must explain explicit video association instead of promising name-based matching');
+
+assert.match(script, /function itemFromExercise\(e\)[\s\S]*videoId:e\.videoId\|\|''[\s\S]*videoName:e\.videoName\|\|''/, 'New session items must snapshot their associated local video ID and name');
+assert.match(script, /function viewSession\(id\)[\s\S]*Vidéo locale associée/, 'Saved session details must retain and display the associated local video name');
