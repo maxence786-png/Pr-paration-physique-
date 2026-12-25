@@ -124,3 +124,5 @@ assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises/, 'Ex
 assert.match(script, /if\(!saveDB\(\)\)\{db=previous;renderAll\(\)/, 'Failed backup persistence must roll back in-memory state');
 assert.match(script, /async function clearAll\(\)[\s\S]*database\.transaction\(stores,'readwrite'\)[\s\S]*VIDEO_META_KEY[\s\S]*PENDING_IMPORT_KEY[\s\S]*prepaPhysiqueTeacherPinHash/, 'Full reset must clear IndexedDB media/import stores and local application settings');
 assert.match(html, /Tout effacer \(données et médias\)/, 'The destructive reset control must describe its full scope');
+
+assert.match(script, /function saveDB\(\)[\s\S]*renderAll\(\);return true[\s\S]*return false/, 'saveDB must report persistence success or failure so restore can roll back safely');
