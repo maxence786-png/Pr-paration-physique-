@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.21/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v621/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.22/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v622/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -169,3 +169,7 @@ assert.match(html, /Les vidéos sont stockées localement[\s\S]*sélectionne man
 
 assert.match(script, /function itemFromExercise\(e\)[\s\S]*videoId:e\.videoId\|\|''[\s\S]*videoName:e\.videoName\|\|''/, 'New session items must snapshot their associated local video ID and name');
 assert.match(script, /function viewSession\(id\)[\s\S]*Vidéo locale associée/, 'Saved session details must retain and display the associated local video name');
+
+assert.match(script, /const fingerprints=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'AI import confirmation must deduplicate by exercise fingerprint, not title alone');
+assert.match(script, /known=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'AI review duplicate hints must preserve distinct exercises with the same title');
+assert.match(script, /fingerprints\.has\(fingerprint\)/, 'AI import confirmation must reject only matching exercise fingerprints');
