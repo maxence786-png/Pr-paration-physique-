@@ -108,3 +108,7 @@ assert.match(script, /e\.cat='Étirement';e\.movementFamily='static_stretch'/, '
 assert.match(script, /await worker\(\)/, 'Bulk AI import must process one document at a time to avoid concurrent Gemini quota failures');
 assert.match(script, /Détail des fichiers en erreur/, 'The queue must show each failed source and a concise reason');
 assert.match(script, /un document à la fois pour préserver le quota Gemini/, 'Import progress must accurately describe sequential processing');
+
+assert.match(script, /importQueuePaused\?\'Reprendre l’analyse\'/, 'Paused imports must expose a clear resume action');
+assert.match(script, /importQueuePaused=importPauseRequested/, 'Pause state must survive queue finalization until resumed');
+assert.match(script, /async function pauseAIImportQueue\(\)\{if\(!importQueueRunning\)return/, 'Pause action must not strand the queue when it is already stopped');
