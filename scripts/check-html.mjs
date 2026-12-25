@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.12/, 'The visible application version must match V6.8');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v612/, 'The PWA cache must be renewed for V6.8');
+assert.match(html, /VERSION 6.13/, 'The visible application version must match V6.8');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v613/, 'The PWA cache must be renewed for V6.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -124,7 +124,7 @@ assert.match(script, /if\(!saveDB\(\)\)\{db=previous;renderAll\(\)/, 'Failed bac
 assert.match(script, /async function clearAll\(\)[\s\S]*database\.transaction\(stores,'readwrite'\)[\s\S]*VIDEO_META_KEY[\s\S]*PENDING_IMPORT_KEY[\s\S]*prepaPhysiqueTeacherPinHash/, 'Full reset must clear IndexedDB media/import stores and local application settings');
 assert.match(html, /Tout effacer \(données et médias\)/, 'The destructive reset control must describe its full scope');
 
-assert.match(script, /function saveDB\(\)[\s\S]*renderAll\(\);return true[\s\S]*return false/, 'saveDB must report persistence success or failure so restore can roll back safely');
+assert.match(script, /function saveDB\(\)[\s\S]*localStorage\.getItem\(NEWKEY\)!==serialized[\s\S]*return true[\s\S]*return false/, 'saveDB must verify durable local persistence and report success or failure');
 assert.match(script, /function pauseTimer\(\)[\s\S]*timerFlexMeta\.activeSeconds[\s\S]*timerFlexMeta\.activeSince=null/, 'Pausing a flexibility timer must accumulate active time and exclude paused time');
 assert.match(script, /if\(timerFlexMeta&&!timerFlexMeta\.activeSince\)timerFlexMeta\.activeSince=Date\.now\(\)/, 'Resuming a flexibility timer must restart active-time measurement');
 assert.match(script, /function resetTimer\(\)[\s\S]*activeSeconds=0[\s\S]*activeSince=null/, 'Resetting a flexibility timer must reset its elapsed-time measurement');
@@ -138,3 +138,12 @@ assert.match(script, /function saveEPSConfig\(\)[\s\S]*const previous=db\.epsCon
 
 assert.match(script, /const previous=db\.exercises,previousPending=window\.pendingAIImports\.slice\(\),pendingRaw=localStorage\.getItem\(PENDING_IMPORT_KEY\),previousDbRaw=localStorage\.getItem\(NEWKEY\)/, 'Exercise import confirmation must snapshot the existing database before attempting a multi-store save');
 assert.match(script, /if\(previousDbRaw===null\)localStorage\.removeItem\(NEWKEY\);else localStorage\.setItem\(NEWKEY,previousDbRaw\)/, 'A failed pending-import write must restore the previous database instead of deleting the existing local data');
+
+assert.match(script, /function saveDB\(\)[\s\S]*previousRaw=localStorage\.getItem\(NEWKEY\)[\s\S]*localStorage\.getItem\(NEWKEY\)!==serialized[\s\S]*db=previousRaw===null\?loadDB\(\):normalize\(JSON\.parse\(previousRaw\)\)[\s\S]*return false/, 'Local database saves must be read-back verified and roll back to the last persisted snapshot on failure');
+assert.match(script, /function saveExercise\(\)[\s\S]*if\(saveDB\(\)\)closeExercise\(\)/, 'Exercise editor must stay open when persistence fails');
+assert.match(script, /function saveSession\(\)[\s\S]*if\(!saveDB\(\)\)return;draft=\[\]/, 'Session drafts and fields must remain intact when persistence fails');
+assert.match(script, /function saveProgram\(\)[\s\S]*if\(saveDB\(\)\)resetProgramForm\(\)/, 'Program form must only reset after a successful save');
+assert.match(script, /function savePerformance\(\)[\s\S]*if\(!saveDB\(\)\)return;\['logLoad'/, 'Performance fields must remain intact when persistence fails');
+assert.match(script, /function saveFlexPathStage\(\)[\s\S]*if\(!saveDB\(\)\)return;document\.querySelectorAll\('\.flexPathPick'\)/, 'Flexibility path selections must remain checked when persistence fails');
+assert.match(script, /function confirmImports\(\)[\s\S]*if\(!saveDB\(\)\)return;window\.pendingImports=\[\]/, 'Legacy import results must remain pending when persistence fails');
+assert.match(script, /function saveResourceUrl\(\)[\s\S]*if\(!saveDB\(\)\)return;document\.getElementById\('resourceUrl'\)\.value=''/, 'Resource URL fields must remain intact when persistence fails');
