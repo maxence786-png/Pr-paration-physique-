@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.8/, 'The visible application version must match V6.8');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v68/, 'The PWA cache must be renewed for V6.8');
+assert.match(html, /VERSION 6.9/, 'The visible application version must match V6.8');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v69/, 'The PWA cache must be renewed for V6.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -116,3 +116,5 @@ assert.match(script, /async function pauseAIImportQueue\(\)\{if\(!importQueueRun
 assert.match(script, /async function resumeAIImportQueue\(\)[\s\S]*status==='pending'[\s\S]*processAIImportQueue\(\)/, 'The resume action must restart pending documents without re-enqueueing completed files');
 assert.match(script, /run\.onclick=importQueuePaused\?resumeAIImportQueue:analyzeAIFiles/, 'The primary import control must invoke the explicit resume action after a pause');
 assert.match(script, /finally\{importQueueRunning=false;importQueuePaused=importPauseRequested;setImportButtons\(false\)/, 'The paused state must survive completion of the active document and update the controls');
+
+assert.match(script, /for\(const key of \['epsConfigs','flexPaths','flexLogs'\]\)[\s\S]*seen\.has\(item\.id\)/, 'Backup merge must restore EPS configurations and flexibility paths/logs without duplicate IDs');
