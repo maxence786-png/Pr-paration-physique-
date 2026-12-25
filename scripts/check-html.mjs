@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.10/, 'The visible application version must match V6.8');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v610/, 'The PWA cache must be renewed for V6.8');
+assert.match(html, /VERSION 6.11/, 'The visible application version must match V6.8');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v611/, 'The PWA cache must be renewed for V6.8');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -125,3 +125,7 @@ assert.match(script, /async function clearAll\(\)[\s\S]*database\.transaction\(s
 assert.match(html, /Tout effacer \(données et médias\)/, 'The destructive reset control must describe its full scope');
 
 assert.match(script, /function saveDB\(\)[\s\S]*renderAll\(\);return true[\s\S]*return false/, 'saveDB must report persistence success or failure so restore can roll back safely');
+assert.match(script, /function pauseTimer\(\)[\s\S]*timerFlexMeta\.activeSeconds[\s\S]*timerFlexMeta\.activeSince=null/, 'Pausing a flexibility timer must accumulate active time and exclude paused time');
+assert.match(script, /if\(timerFlexMeta&&!timerFlexMeta\.activeSince\)timerFlexMeta\.activeSince=Date\.now\(\)/, 'Resuming a flexibility timer must restart active-time measurement');
+assert.match(script, /function resetTimer\(\)[\s\S]*activeSeconds=0[\s\S]*activeSince=null/, 'Resetting a flexibility timer must reset its elapsed-time measurement');
+assert.match(script, /function finishTimer\(\)[\s\S]*durationSeconds:Math\.max\(0,Math\.round\(meta\.activeSeconds\|\|0\)\)[\s\S]*flexLogSaved=saveDB\(\)/, 'Completed flexibility sessions must save active duration and report persistence failures');
