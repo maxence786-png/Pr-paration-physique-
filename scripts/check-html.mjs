@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.16/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v616/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.17/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v617/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -156,3 +156,9 @@ assert.match(script, /async function storeVideoAsset\(file\)[\s\S]*check\?\.blob
 assert.match(script, /function normalize\(x\)[\s\S]*exerciseIds=new Set\(\)[\s\S]*if\(!id\|\|exerciseIds\.has\(id\)\)id=uid\(\)[\s\S]*exerciseIds\.add\(id\)/, 'Exercise normalization must replace missing or duplicate library IDs so edit/delete actions cannot target multiple exercises');
 
 assert.match(script, /mergeUniqueRows\(next\.exercises,restored\.exercises,\[e=>e\.id\]\)/, 'Backup merge must not discard distinct exercise records merely because their names match');
+assert.match(script, /known=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'Resource import must preserve different exercises that share a title');
+assert.match(script, /fingerprints=new Set\(db\.exercises\.map\(exerciseImportFingerprint\)\)/, 'Import confirmation must use the same detailed fingerprint as its preview');
+
+assert.ok(script.includes('function exerciseImportFingerprint(e)'), 'Exercise import identity must include meaningful exercise details, not only the title');
+assert.ok(script.includes('known=new Set(db.exercises.map(exerciseImportFingerprint))'), 'Resource import must preserve different exercises that share a title');
+assert.ok(script.includes('fingerprints=new Set(db.exercises.map(exerciseImportFingerprint))'), 'Import confirmation must use the same detailed fingerprint as its preview');
