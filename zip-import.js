@@ -53,6 +53,7 @@
     try{
       for(let i=0;i<archives.length;i++){if(status)status.textContent='Extraction de '+archives[i].name+' ('+(i+1)+'/'+archives.length+')…';try{const result=await readZip(archives[i]);all.push(...result.files);ignored+=result.ignored;total+=result.total}catch(error){errors.push(error.message)}}
       if(!all.length)throw Error('Aucun PDF, image ou vidéo exploitable trouvé dans les archives. '+errors.join(' · '));
+      if(all.some(file=>file.type==='application/pdf'||file.type.startsWith('image/'))&&typeof window.getAIKey==='function'&&!window.getAIKey())throw Error('Configure ta clé API Gemini avant de lancer l’analyse des fiches.');
       const data=new DataTransfer();all.forEach(file=>data.items.add(file));$('aiFiles').files=data.files;
       const instructions=$('aiInstructions'),previous=instructions?.value||'',folders=[...new Set(all.filter(f=>f.type==='application/pdf'||f.type.startsWith('image/')).map(f=>f.archivePath.split('/').slice(0,-1).join('/')).filter(Boolean))];
       if(instructions&&folders.length)instructions.value=[previous,'Les fichiers issus d’archives ZIP portent leur chemin d’origine dans leur nom. Utilise les noms de dossiers comme indices de catégorisation, mais vérifie le contenu réel de chaque fiche et ne force pas une catégorie si le document la contredit. Dossiers rencontrés : '+folders.join(', ')].filter(Boolean).join('\n\n');
