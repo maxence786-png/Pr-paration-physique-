@@ -7,7 +7,7 @@
 - Détection des PDF, images et vidéos pris en charge ; les autres fichiers sont ignorés et comptabilisés dans le bilan.
 - Conservation du chemin de dossier dans le nom de provenance transmis à l’analyse afin d’aider Gemini à catégoriser les exercices selon l’organisation de l’archive.
 - Les fiches et vidéos extraites sont ajoutées à la file persistante existante : vidéos stockées localement sans analyse IA, PDF et images analysés par Gemini.
-- Limites de sécurité contre les archives chiffrées, les méthodes inconnues, les archives trop volumineuses et les bombes ZIP ; aucun fichier n’est extrait vers le système de fichiers.
+- Limites de sécurité : archive compressée de 200 Mo maximum, contenu extrait cumulé de 400 Mo maximum, 500 entrées maximum, limites par type de fichier, rejet des archives chiffrées et des méthodes inconnues ; aucun fichier n’est extrait vers le système de fichiers.
 - L’association vidéo reste une proposition à vérifier dans la fiche avant validation : aucune association automatique incertaine par simple nom de fichier.
 - Cache PWA renouvelé en V627.
 
