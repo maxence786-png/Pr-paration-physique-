@@ -192,8 +192,12 @@ assert.match(script, /Vidéos locales détectées/, 'Backup export must warn the
 assert.match(script, /Fusionner uniquement les données structurées/, 'Merge restore must clearly warn that media are not imported');
 
 const zipModule = readFileSync('zip-import.js', 'utf8');
+new Function(zipModule);
 assert.match(html, /id="zipFiles"/, 'ZIP archive picker must be present');
 assert.match(html, /importZipArchives\(\)/, 'ZIP import action must be wired');
 assert.match(html, /zip-import\.js/, 'ZIP extraction module must be loaded');
 assert.match(zipModule, /DecompressionStream/, 'ZIP deflate extraction must use the browser native decompressor');
 assert.match(zipModule, /MAX_TOTAL_UNCOMPRESSED/, 'ZIP extraction must enforce an expanded-size limit');
+assert.match(script, /archivePath:file\.archivePath\|\|''/, 'Queue records must preserve archive-relative paths');
+assert.match(script, /archiveVideoSuggestion/, 'ZIP video suggestions must be available during exercise review');
+assert.match(script, /normalizeAssetStem\(String\(v\.archivePath\)\.split\('\/'\)\.pop\(\)\)===stem/, 'Video suggestions must require matching folder and file stem');
