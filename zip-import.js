@@ -1,7 +1,7 @@
 /* Extraction ZIP locale pour Prépa Physique Studio. */
 (() => {
   'use strict';
-  const MAX_ARCHIVE_BYTES=400*1024*1024, MAX_TOTAL_UNCOMPRESSED=600*1024*1024, MAX_FILES=500;
+  const MAX_ARCHIVE_BYTES=200*1024*1024, MAX_TOTAL_UNCOMPRESSED=400*1024*1024, MAX_FILES=500;
   const MAX_VIDEO_BYTES=150*1024*1024, MAX_PDF_BYTES=20*1024*1024, MAX_IMAGE_BYTES=15*1024*1024;
   const SUPPORTED=/\.(pdf|jpe?g|png|webp|gif|heic|heif|mp4|mov|webm|m4v|ogv|avi)$/i;
   const MIME={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',heif:'image/heif',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm',m4v:'video/mp4',ogv:'video/ogg',avi:'video/x-msvideo'};
@@ -13,7 +13,7 @@
     return new Uint8Array(await new Response(stream).arrayBuffer());
   }
   async function readZip(file,onFile){
-    if(file.size>MAX_ARCHIVE_BYTES)throw Error(file.name+': archive supérieure à 400 Mo.');
+    if(file.size>MAX_ARCHIVE_BYTES)throw Error(file.name+': archive supérieure à 200 Mo.');
     const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);let eocd=-1;
     for(let i=Math.max(0,bytes.length-65557);i<=bytes.length-22;i++)if(u32(view,i)===0x06054b50)eocd=i;
     if(eocd<0)throw Error(file.name+': structure ZIP invalide ou archive multi-volume.');
@@ -34,7 +34,7 @@
       if(method!==0&&method!==8)throw Error(path+': méthode de compression ZIP non prise en charge ('+method+').');
       const ext=path.split('.').pop().toLowerCase(),mime=MIME[ext],isVideo=mime.startsWith('video/'),limit=isVideo?MAX_VIDEO_BYTES:ext==='pdf'?MAX_PDF_BYTES:MAX_IMAGE_BYTES;
       if(expanded>limit)throw Error(path+': fichier décompressé trop volumineux (limite '+Math.round(limit/1048576)+' Mo).');
-      total+=expanded;if(total>MAX_TOTAL_UNCOMPRESSED)throw Error(file.name+': contenu décompressé supérieur à 600 Mo.');
+      total+=expanded;if(total>MAX_TOTAL_UNCOMPRESSED)throw Error(file.name+': contenu décompressé supérieur à 400 Mo.');
       if(u32(view,localOffset)!==0x04034b50)throw Error(path+': en-tête de fichier ZIP invalide.');
       const localName=u16(view,localOffset+26),localExtra=u16(view,localOffset+28),dataStart=localOffset+30+localName+localExtra,dataEnd=dataStart+compressed;
       if(dataEnd>bytes.length)throw Error(path+': données ZIP tronquées.');
