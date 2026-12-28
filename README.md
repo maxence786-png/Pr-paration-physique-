@@ -1,5 +1,17 @@
 # Prépa Physique Studio
 
+## Version 6.27 – import massif par archives ZIP
+
+- Import d’un ou plusieurs fichiers ZIP depuis l’espace « Import intelligent par IA ».
+- Extraction locale dans le navigateur, sans serveur ni bibliothèque distante ; prise en charge des entrées ZIP non compressées (STORE) et DEFLATE.
+- Détection des PDF, images et vidéos pris en charge ; les autres fichiers sont ignorés et comptabilisés dans le bilan.
+- Conservation du chemin de dossier dans le nom de provenance transmis à l’analyse afin d’aider Gemini à catégoriser les exercices selon l’organisation de l’archive.
+- Les fiches et vidéos extraites sont ajoutées à la file persistante existante : vidéos stockées localement sans analyse IA, PDF et images analysés par Gemini.
+- Limites de sécurité contre les archives chiffrées, les méthodes inconnues, les archives trop volumineuses et les bombes ZIP ; aucun fichier n’est extrait vers le système de fichiers.
+- L’association vidéo reste une proposition à vérifier dans la fiche avant validation : aucune association automatique incertaine par simple nom de fichier.
+- Cache PWA renouvelé en V627.
+
+
 ## Version 6.0 – stabilisation globale de l’import massif
 
 - V5.6 : la clé anti-doublon utilise le type MIME normalisé ; un même fichier Android ne crée plus une seconde entrée simplement parce que son sélecteur fournit un type vide.
