@@ -14,3 +14,4 @@ jobs:
           node-version: 20
       - run: node scripts/check-html.mjs
       - run: node --check sw.js
+      - run: node --check zip-import.js
