@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.27/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v627/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.28/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v628/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -197,7 +197,11 @@ assert.match(html, /id="zipFiles"/, 'ZIP archive picker must be present');
 assert.match(html, /importZipArchives\(\)/, 'ZIP import action must be wired');
 assert.match(html, /zip-import\.js/, 'ZIP extraction module must be loaded');
 assert.match(zipModule, /DecompressionStream/, 'ZIP deflate extraction must use the browser native decompressor');
-assert.match(zipModule, /MAX_TOTAL_UNCOMPRESSED/, 'ZIP extraction must enforce an expanded-size limit');
+assert.match(zipModule, /file\.slice\(tailStart\)/, 'ZIP extraction must read only the ZIP directory tail, not the complete archive');
+assert.match(zipModule, /file\.slice\(cdOffset,cdOffset\+cdSize\)/, 'ZIP central directory must be read independently');
+assert.match(zipModule, /blob\.stream\(\)\.pipeThrough\(new DecompressionStream\('deflate-raw'\)\)/, 'ZIP deflate extraction must be streamed');
+assert.match(zipModule, /MAX_TOTAL_UNCOMPRESSED=8\*1024\*1024\*1024/, 'ZIP extraction must allow multi-gigabyte expanded content with a safety ceiling');
+assert.doesNotMatch(zipModule, /file\.arrayBuffer\(\)/, 'The complete ZIP archive must never be loaded into memory');
 assert.match(script, /archivePath:file\.archivePath\|\|''/, 'Queue records must preserve archive-relative paths');
 assert.match(script, /archiveVideoSuggestion/, 'ZIP video suggestions must be available during exercise review');
 assert.match(script, /normalizeAssetStem\(String\(v\.archivePath\)\.split\('\/'\)\.pop\(\)\)===stem/, 'Video suggestions must require matching folder and file stem');

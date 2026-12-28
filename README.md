@@ -1,5 +1,17 @@
 # Prépa Physique Studio
 
+## Version 6.28 – import ZIP de grande taille en mode progressif
+
+- L’archive complète n’est plus chargée en mémoire : l’application lit uniquement la fin du ZIP, son répertoire central, puis chaque fichier utile au moment de son extraction.
+- Les vidéos non compressées dans le ZIP sont référencées par tranches du fichier d’origine ; les vidéos compressées sont décompressées en flux natif navigateur avant leur mise en file.
+- Suppression de l’ancienne limite de 200 Mo par archive et de 400 Mo de contenu extrait ; plafond de sécurité porté à 8 Go cumulés, jusqu’à 4 Go par vidéo, 10 000 entrées.
+- Les PDF et images conservent leurs limites d’analyse Gemini (20 Mo et 15 Mo) afin d’éviter les envois trop lourds à l’API.
+- Affichage d’une progression avec le nombre de fichiers et le volume déjà traité. Chaque élément rejoint la file persistante séparément.
+- Compatibilité ZIP standard (ZIP32, jusqu’à environ 4 Go). Les archives ZIP64 de plus de 4 Go et les archives multi-volumes ne sont pas encore prises en charge.
+- La capacité réelle reste dépendante de l’espace disponible dans le stockage du navigateur et de l’appareil ; l’import ne peut pas garantir qu’un téléphone accepte plusieurs gigaoctets.
+- Cache PWA renouvelé en V628.
+
+
 ## Version 6.27 – import massif par archives ZIP
 
 - Import d’un ou plusieurs fichiers ZIP depuis l’espace « Import intelligent par IA ».
