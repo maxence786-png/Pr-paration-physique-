@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.26/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v626/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.27/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v627/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -190,3 +190,10 @@ assert.match(script, /await cleanupUnusedSourceDocs\(\);await renderAIQueueStatu
 assert.match(script, /mediaIncluded:false/, 'JSON backups must explicitly declare that media blobs are not included');
 assert.match(script, /Vidéos locales détectées/, 'Backup export must warn the user about local media before downloading');
 assert.match(script, /Fusionner uniquement les données structurées/, 'Merge restore must clearly warn that media are not imported');
+
+const zipModule = readFileSync('zip-import.js', 'utf8');
+assert.match(html, /id="zipFiles"/, 'ZIP archive picker must be present');
+assert.match(html, /importZipArchives\(\)/, 'ZIP import action must be wired');
+assert.match(html, /zip-import\.js/, 'ZIP extraction module must be loaded');
+assert.match(zipModule, /DecompressionStream/, 'ZIP deflate extraction must use the browser native decompressor');
+assert.match(zipModule, /MAX_TOTAL_UNCOMPRESSED/, 'ZIP extraction must enforce an expanded-size limit');
