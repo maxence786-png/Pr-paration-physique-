@@ -12,7 +12,7 @@
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
     return new Uint8Array(await new Response(stream).arrayBuffer());
   }
-  async function readZip(file){
+  async function readZip(file,onFile){
     if(file.size>MAX_ARCHIVE_BYTES)throw Error(file.name+': archive supérieure à 400 Mo.');
     const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);let eocd=-1;
     for(let i=Math.max(0,bytes.length-65557);i<=bytes.length-22;i++)if(u32(view,i)===0x06054b50)eocd=i;
@@ -21,7 +21,7 @@
     const count=u16(view,eocd+10),cdSize=u32(view,eocd+12),cdOffset=u32(view,eocd+16);
     if(count>MAX_FILES)throw Error(file.name+': plus de '+MAX_FILES+' entrées dans cette archive.');
     if(cdOffset+cdSize>bytes.length)throw Error(file.name+': répertoire central ZIP incomplet.');
-    const decoder=new TextDecoder('utf-8'),files=[];let offset=cdOffset,total=0,ignored=0;
+    const decoder=new TextDecoder('utf-8');let offset=cdOffset,total=0,ignored=0,extracted=0;
     for(let n=0;n<count;n++){
       if(u32(view,offset)!==0x02014b50)throw Error(file.name+': entrée ZIP illisible.');
       const flags=u16(view,offset+8),method=u16(view,offset+10),compressed=u32(view,offset+20),expanded=u32(view,offset+24);
@@ -41,25 +41,33 @@
       const packed=bytes.slice(dataStart,dataEnd),content=method===0?packed:await inflateRaw(packed);
       if(content.byteLength!==expanded)throw Error(path+': taille décompressée incohérente.');
       const result=new File([content],path.replace(/\//g,'__'),{type:mime,lastModified:file.lastModified||Date.now()});
-      Object.defineProperty(result,'archivePath',{value:path,enumerable:false});files.push(result);
+      Object.defineProperty(result,'archivePath',{value:path,enumerable:false});await onFile(result);extracted++;
     }
-    return {files,ignored,total};
+    return {extracted,ignored,total};
   }
   window.importZipArchives=async function(){
     const input=$('zipFiles'),status=$('zipImportStatus'),button=document.querySelector('[onclick="importZipArchives()"]'),archives=[...(input?.files||[])];
     if(!archives.length){if(status)status.textContent='Sélectionne au moins un fichier ZIP.';return}
     if(typeof window.analyzeAIFiles!=='function'){if(status)status.textContent='Le module d’import classique n’est pas encore prêt. Recharge la page.';return}
-    if(button)button.disabled=true;let all=[],ignored=0,total=0,errors=[];
+    if(button)button.disabled=true;let extracted=0,ignored=0,total=0,added=0,skipped=0,errors=[],failed=[];
     try{
-      for(let i=0;i<archives.length;i++){if(status)status.textContent='Extraction de '+archives[i].name+' ('+(i+1)+'/'+archives.length+')…';try{const result=await readZip(archives[i]);all.push(...result.files);ignored+=result.ignored;total+=result.total}catch(error){errors.push(error.message)}}
-      if(!all.length)throw Error('Aucun PDF, image ou vidéo exploitable trouvé dans les archives. '+errors.join(' · '));
-      if(all.some(file=>file.type==='application/pdf'||file.type.startsWith('image/'))&&typeof window.getAIKey==='function'&&!window.getAIKey())throw Error('Configure ta clé API Gemini avant de lancer l’analyse des fiches.');
-      const data=new DataTransfer();all.forEach(file=>data.items.add(file));$('aiFiles').files=data.files;
-      const instructions=$('aiInstructions'),previous=instructions?.value||'',folders=[...new Set(all.filter(f=>f.type==='application/pdf'||f.type.startsWith('image/')).map(f=>f.archivePath.split('/').slice(0,-1).join('/')).filter(Boolean))];
-      if(instructions&&folders.length)instructions.value=[previous,'Les fichiers issus d’archives ZIP portent leur chemin d’origine dans leur nom. Utilise les noms de dossiers comme indices de catégorisation, mais vérifie le contenu réel de chaque fiche et ne force pas une catégorie si le document la contredit. Dossiers rencontrés : '+folders.join(', ')].filter(Boolean).join('\n\n');
-      if(status)status.textContent=all.length+' fichier(s) extrait(s) ('+Math.round(total/1048576)+' Mo), '+ignored+' fichier(s) ignoré(s). Ajout à la file persistante…';
-      await window.analyzeAIFiles();if(instructions)instructions.value=previous;if(input)input.value='';
-      if(status)status.textContent='Extraction terminée : '+all.length+' fichier(s) transmis à la file d’import. '+ignored+' élément(s) ignoré(s).'+(errors.length?' Archives en erreur : '+errors.join(' · '):'');
+      for(let i=0;i<archives.length;i++){
+        if(status)status.textContent='Lecture de '+archives[i].name+' ('+(i+1)+'/'+archives.length+')…';
+        try{
+          const result=await readZip(archives[i],async file=>{
+            if((file.type==='application/pdf'||file.type.startsWith('image/'))&&typeof window.getAIKey==='function'&&!window.getAIKey()){failed.push(file.name+' : clé Gemini non configurée');return}
+            const queued=await window.enqueueImportFiles([file]);added+=queued.added;skipped+=queued.skipped;failed.push(...queued.failed);
+            if(status)status.textContent='Extraction et mise en file : '+(extracted+1)+' fichier(s) · '+Math.round((total+file.size)/1048576)+' Mo…';
+          });
+          extracted+=result.extracted;ignored+=result.ignored;total+=result.total;
+        }catch(error){errors.push(error.message)}
+      }
+      if(!extracted)throw Error('Aucun PDF, image ou vidéo exploitable trouvé dans les archives. '+errors.join(' · '));
+      if(input)input.value='';
+      if(status)status.textContent=extracted+' fichier(s) extraits ('+Math.round(total/1048576)+' Mo), '+ignored+' élément(s) ignoré(s), '+added+' ajouté(s), '+skipped+' déjà présent(s), '+failed.length+' échec(s). Démarrage de la file persistante…';
+      await window.renderAIQueueStatus('Import ZIP : '+added+' ajouté(s), '+failed.length+' échec(s)');
+      const queue=await window.queueGetAll();if(queue.some(job=>job.status==='pending'))await window.processAIImportQueue();
+      if(status)status.textContent='Import ZIP terminé : '+extracted+' fichier(s) extraits, '+added+' ajouté(s), '+skipped+' déjà présents, '+ignored+' ignoré(s), '+failed.length+' échec(s).'+(errors.length?' Archives en erreur : '+errors.join(' · '):'')+(failed.length?' Détails : '+failed.slice(0,4).join(' | '):'');
     }catch(error){if(status)status.textContent='Import ZIP interrompu : '+(error?.message||String(error))}
     finally{if(button)button.disabled=false}
   };
