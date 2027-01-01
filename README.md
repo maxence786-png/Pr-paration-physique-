@@ -1,5 +1,17 @@
 # Prépa Physique Studio
 
+## Version 6.29 – fiabilisation des imports ZIP
+
+- La limite contradictoire de 150 Mo sur les vidéos a été supprimée ; la limite ZIP32 de 4 Go par entrée reste soumise à l’espace réellement disponible dans le navigateur.
+- Identité des fichiers de file intégrant le chemin ZIP : deux fichiers homonymes dans des dossiers différents ne sont plus confondus.
+- Contrôle CRC32 de chaque fichier, vérification des en-têtes locaux/centraux, contrôle des chevauchements et limitation du répertoire central pour protéger la mémoire.
+- Erreurs isolées par fichier : une entrée endommagée ne fait pas perdre les fichiers valides déjà extraits.
+- Pause et arrêt de l’extraction ; les éléments déjà ajoutés à la file restent conservés.
+- Reprise après interruption : sélectionner à nouveau le même ZIP ; les fichiers déjà présents dans la file ou déjà traités sont ignorés, les erreurs peuvent être réessayées.
+- Rapport par fichier : ajouté, déjà présent, ignoré ou échec, avec conservation du dernier historique local.
+- Cache PWA renouvelé en V629.
+
+
 ## Version 6.28 – import ZIP de grande taille en mode progressif
 
 - L’archive complète n’est plus chargée en mémoire : l’application lit uniquement la fin du ZIP, son répertoire central, puis chaque fichier utile au moment de son extraction.
