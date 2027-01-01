@@ -12,7 +12,8 @@
  function renderReports(rows=readReports()){const el=$('zipImportReport');if(!el)return;const last=rows.slice(-40).reverse();el.innerHTML=last.length?'<b>Derniers résultats par fichier</b><ul>'+last.map(x=>'<li><b>'+escapeText(x.status)+'</b> · '+escapeText(x.path||x.archive||'')+(x.detail?' — '+escapeText(x.detail):'')+'</li>').join('')+'</ul>':'Aucun résultat ZIP enregistré pour le moment.'}
  function escapeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function safePath(path){const p=String(path||'').replace(/\\/g,'/');if(p.startsWith('/')||/^[a-z]:/i.test(p)||p.split('/').some(x=>x==='..'))throw Error('Chemin ZIP dangereux ou invalide : '+p);return p.split('/').filter(x=>x&&x!=='.').join('/')}
- function crcUpdate(crc,bytes){for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return crc>>>0}
+ const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0);t[n]=c>>>0}return t})();
+ function crcUpdate(crc,bytes){for(let i=0;i<bytes.length;i++)crc=(crc>>>8)^CRC_TABLE[(crc^bytes[i])&255];return crc>>>0}
  async function crcBlob(blob){let crc=0xFFFFFFFF,reader=blob.stream().getReader();try{while(true){const {done,value}=await reader.read();if(done)break;crc=crcUpdate(crc,value)}}finally{reader.releaseLock()}return (crc^0xFFFFFFFF)>>>0}
  async function inflate(blob){if(typeof DecompressionStream!=='function')throw Error('Décompression DEFLATE indisponible dans ce navigateur. Mets Chrome à jour.');return new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()}
  function makeName(path){return encodeURIComponent(path)}
@@ -76,7 +77,7 @@
   Object.defineProperty(file,'archivePath',{value:entry.path,enumerable:false});
   const result=await window.enqueueImportFiles([file]);
   if(result.failed?.length)throw Error(result.failed.join('; '));
-  if(result.added)return {status:'ajouté',path:entry.path};
+  if(result.added){known.set(key,{status:'pending'});return {status:'ajouté',path:entry.path};}
   if(result.skipped)return {status:'déjà présent',path:entry.path};
   throw Error('Aucun résultat de mise en file retourné.');
  }
@@ -108,7 +109,7 @@
    if(status)status.textContent=msg;
    await window.renderAIQueueStatus(msg);
    const q=await window.queueGetAll();if(q.some(j=>j.status==='pending'))await window.processAIImportQueue();
-  }catch(e){if(status)status.textContent='Import ZIP interrompu : '+(e.message||String(e))+'. Les fichiers déjà enregistrés sont conservés ; sélectionne à nouveau la même archive pour reprendre.'}
+  }catch(e){saveReports(allReports);if(status)status.textContent='Import ZIP interrompu : '+(e.message||String(e))+'. Les fichiers déjà enregistrés sont conservés ; sélectionne à nouveau la même archive pour reprendre.'}
   finally{running=false;paused=false;cancelled=false;if(pauseBtn){pauseBtn.disabled=true;pauseBtn.textContent='Mettre en pause'}if(cancelBtn)cancelBtn.disabled=true}
  };
  renderReports();
