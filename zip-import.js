@@ -8,7 +8,7 @@
  let running=false,paused=false,cancelled=false;
  const reportKey='prepa-physique-zip-report-v2';
  function readReports(){try{const x=JSON.parse(localStorage.getItem(reportKey)||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}}
- function saveReports(rows){try{const old=readReports(),next=[...old,...rows].slice(-500);localStorage.setItem(reportKey,JSON.stringify(next));renderReports(next)}catch(_){const el=$('zipImportReport');if(el)el.textContent='Rapport non sauvegardé : stockage local indisponible. Les fichiers déjà enregistrés dans la file restent conservés.'}}
+ function saveReports(rows){try{const old=readReports(),next=[...old,...rows].slice(-500),serialized=JSON.stringify(next);localStorage.setItem(reportKey,serialized);if(localStorage.getItem(reportKey)!==serialized)throw Error('Vérification du rapport échouée');renderReports(next);return true}catch(_){const el=$('zipImportReport');if(el)el.textContent='Rapport non sauvegardé : stockage local indisponible. Les fichiers déjà enregistrés dans la file restent conservés.';return false}}
  function renderReports(rows=readReports()){const el=$('zipImportReport');if(!el)return;const last=rows.slice(-40).reverse();el.innerHTML=last.length?'<b>Derniers résultats par fichier</b><ul>'+last.map(x=>'<li><b>'+escapeText(x.status)+'</b> · '+escapeText(x.path||x.archive||'')+(x.detail?' — '+escapeText(x.detail):'')+'</li>').join('')+'</ul>':'Aucun résultat ZIP enregistré pour le moment.'}
  function escapeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function safePath(path){const p=String(path||'').replace(/\\/g,'/');if(p.startsWith('/')||/^[a-z]:/i.test(p)||p.split('/').some(x=>x==='..'))throw Error('Chemin ZIP dangereux ou invalide : '+p);return p.split('/').filter(x=>x&&x!=='.').join('/')}
@@ -92,7 +92,7 @@
   if(typeof window.enqueueImportFiles!=='function'){if(status)status.textContent='Module d’import non prêt. Recharge la page.';return}
   running=true;paused=false;cancelled=false;if(pauseBtn){pauseBtn.disabled=false;pauseBtn.textContent='Mettre en pause'}if(cancelBtn)cancelBtn.disabled=false;
   let aggregate={archives:archives.length,processed:0,added:0,skipped:0,failed:0,ignored:0,cancelled:0,expandedBytes:0},allReports=[],persistedReports=0;
-  const flushReports=()=>{if(allReports.length>persistedReports){saveReports(allReports.slice(persistedReports));persistedReports=allReports.length;}};
+  const flushReports=()=>{if(allReports.length>persistedReports&&saveReports(allReports.slice(persistedReports)))persistedReports=allReports.length;};
   try{
    for(let i=0;i<archives.length&&!cancelled;i++){
     const archive=archives[i];if(status)status.textContent='Lecture de '+archive.name+' ('+(i+1)+'/'+archives.length+')…';
