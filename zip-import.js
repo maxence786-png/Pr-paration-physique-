@@ -8,7 +8,7 @@
  let running=false,paused=false,cancelled=false;
  const reportKey='prepa-physique-zip-report-v2';
  function readReports(){try{const x=JSON.parse(localStorage.getItem(reportKey)||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}}
- function saveReports(rows){try{const old=readReports(),next=[...old,...rows].slice(-500);localStorage.setItem(reportKey,JSON.stringify(next));renderReports(next)}catch(_){const el=$('zipImportReport');if(el)el.textContent='Rapport non sauvegardé : stockage local indisponible. Les fichiers déjà enregistrés dans la file restent conservés.'}}
+ function saveReports(rows){try{const old=readReports(),next=[...old,...rows].slice(-500),serialized=JSON.stringify(next);localStorage.setItem(reportKey,serialized);if(localStorage.getItem(reportKey)!==serialized)throw Error('Vérification du rapport échouée');renderReports(next);return true}catch(_){const el=$('zipImportReport');if(el)el.textContent='Rapport non sauvegardé : stockage local indisponible. Les fichiers déjà enregistrés dans la file restent conservés.';return false}}
  function renderReports(rows=readReports()){const el=$('zipImportReport');if(!el)return;const last=rows.slice(-40).reverse();el.innerHTML=last.length?'<b>Derniers résultats par fichier</b><ul>'+last.map(x=>'<li><b>'+escapeText(x.status)+'</b> · '+escapeText(x.path||x.archive||'')+(x.detail?' — '+escapeText(x.detail):'')+'</li>').join('')+'</ul>':'Aucun résultat ZIP enregistré pour le moment.'}
  function escapeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function safePath(path){const p=String(path||'').replace(/\\/g,'/');if(p.startsWith('/')||/^[a-z]:/i.test(p)||p.split('/').some(x=>x==='..'))throw Error('Chemin ZIP dangereux ou invalide : '+p);return p.split('/').filter(x=>x&&x!=='.').join('/')}
@@ -57,15 +57,18 @@
   }
   const ranges=entries.filter(e=>!e.ignored).slice().sort((a,b)=>a.start-b.start);
   for(let i=1;i<ranges.length;i++)if(ranges[i].start<ranges[i-1].finish)throw Error('Archive refusée : chevauchement détecté entre '+ranges[i-1].path+' et '+ranges[i].path+'.');
-  let extracted=0,ignored=entries.filter(e=>e.ignored).length,failed=0,skipped=0,added=0,processed=0;
-  for(const entry of entries){
-   if(cancelled)break;await waitIfPaused();if(cancelled)break;
-   if(entry.ignored){processEntry({status:'ignoré',path:entry.path,detail:entry.error||'Format non pris en charge'});continue}
+  let extracted=0,ignored=entries.filter(e=>e.ignored).length,failed=0,skipped=0,added=0,processed=0,cancelledCount=0;
+  for(let index=0;index<entries.length;index++){
+   const entry=entries[index];
+   if(cancelled){for(let rest=index;rest<entries.length;rest++){const pending=entries[rest];cancelledCount++;await processEntry({status:'annulé',path:pending.path,detail:'Non traité : arrêt demandé avant son passage.'});}break;}
+   await waitIfPaused();
+   if(cancelled){index--;continue;}
+   if(entry.ignored){await processEntry({status:'ignoré',path:entry.path,detail:entry.error||'Format non pris en charge'});continue;}
    try{const r=await processEntry(entry,file);processed++;if(r==='ajouté')added++;else if(r==='déjà présent')skipped++;else if(r==='échec')failed++;else if(r==='ignoré')ignored++;else extracted++}
    catch(e){failed++;processEntry({status:'échec',path:entry.path,detail:e.message||String(e)})}
    if(progress)progress({processed,total:entries.length,path:entry.path,added,skipped,failed,ignored});
   }
-  return {totalEntries:entries.length,processed,added,skipped,failed,ignored,cancelled,expandedBytes:total};
+  return {totalEntries:entries.length,processed,added,skipped,failed,ignored,cancelled:cancelledCount,expandedBytes:total};
  }
  async function processOne(entry,archive,known,archiveIndex){
   const key=fileKey(entry.path,entry.size,archive.lastModified,entry.mime),old=known.get(key);
@@ -88,28 +91,29 @@
   if(!archives.length){if(status)status.textContent='Sélectionne au moins une archive ZIP.';return}
   if(typeof window.enqueueImportFiles!=='function'){if(status)status.textContent='Module d’import non prêt. Recharge la page.';return}
   running=true;paused=false;cancelled=false;if(pauseBtn){pauseBtn.disabled=false;pauseBtn.textContent='Mettre en pause'}if(cancelBtn)cancelBtn.disabled=false;
-  let aggregate={archives:archives.length,processed:0,added:0,skipped:0,failed:0,ignored:0,expandedBytes:0},allReports=[];
+  let aggregate={archives:archives.length,processed:0,added:0,skipped:0,failed:0,ignored:0,cancelled:0,expandedBytes:0},allReports=[],persistedReports=0;
+  const flushReports=()=>{if(allReports.length>persistedReports&&saveReports(allReports.slice(persistedReports)))persistedReports=allReports.length;};
   try{
    for(let i=0;i<archives.length&&!cancelled;i++){
     const archive=archives[i];if(status)status.textContent='Lecture de '+archive.name+' ('+(i+1)+'/'+archives.length+')…';
     const queue=await window.queueGetAll(),known=new Map(queue.map(j=>[j.key,j]));
     const one=await parseZip(archive,async(entry,file)=>{
-     if(entry.status){allReports.push({...entry,archive:archive.name});return entry.status}
+     if(entry.status){allReports.push({...entry,archive:archive.name});if(allReports.length-persistedReports>=5)flushReports();return entry.status}
      try{
-      const r=await processOne(entry,file,known,i);allReports.push({...r,archive:archive.name});return r.status
-     }catch(e){const r={status:'échec',path:entry.path,archive:archive.name,detail:e.message||String(e)};allReports.push(r);return 'échec'}
+      const r=await processOne(entry,file,known,i);allReports.push({...r,archive:archive.name});if(allReports.length-persistedReports>=5)flushReports();return r.status
+     }catch(e){const r={status:'échec',path:entry.path,archive:archive.name,detail:e.message||String(e)};allReports.push(r);if(allReports.length-persistedReports>=5)flushReports();return 'échec'}
     },p=>{
      if(status)status.textContent='ZIP '+(i+1)+'/'+archives.length+' · '+p.processed+'/'+p.total+' éléments traités · '+p.added+' ajoutés · '+p.skipped+' déjà présents · '+p.failed+' échecs · '+p.path;
     });
-    aggregate.processed+=one.processed;aggregate.added+=one.added;aggregate.skipped+=one.skipped;aggregate.failed+=one.failed;aggregate.ignored+=one.ignored;aggregate.expandedBytes+=one.expandedBytes;
+    aggregate.processed+=one.processed;aggregate.added+=one.added;aggregate.skipped+=one.skipped;aggregate.failed+=one.failed;aggregate.ignored+=one.ignored;aggregate.cancelled+=one.cancelled;aggregate.expandedBytes+=one.expandedBytes;
    }
-   saveReports(allReports);
+   flushReports();
    if(input)input.value='';
-   const msg=(cancelled?'Extraction arrêtée':'Extraction terminée')+' : '+aggregate.added+' ajouté(s), '+aggregate.skipped+' déjà présent(s), '+aggregate.ignored+' ignoré(s), '+aggregate.failed+' échec(s). '+Math.round(aggregate.expandedBytes/1048576)+' Mo décompressés. Les fichiers déjà mis en file sont conservés.';
+   const msg=(cancelled?'Extraction arrêtée':'Extraction terminée')+' : '+aggregate.added+' ajouté(s), '+aggregate.skipped+' déjà présent(s), '+aggregate.ignored+' ignoré(s), '+aggregate.failed+' échec(s), '+aggregate.cancelled+' annulé(s). '+Math.round(aggregate.expandedBytes/1048576)+' Mo décompressés. Les fichiers déjà mis en file sont conservés.';
    if(status)status.textContent=msg;
    await window.renderAIQueueStatus(msg);
    const q=await window.queueGetAll();if(q.some(j=>j.status==='pending'))await window.processAIImportQueue();
-  }catch(e){saveReports(allReports);if(status)status.textContent='Import ZIP interrompu : '+(e.message||String(e))+'. Les fichiers déjà enregistrés sont conservés ; sélectionne à nouveau la même archive pour reprendre.'}
+  }catch(e){flushReports();if(status)status.textContent='Import ZIP interrompu : '+(e.message||String(e))+'. Les fichiers déjà enregistrés sont conservés ; sélectionne à nouveau la même archive pour reprendre.'}
   finally{running=false;paused=false;cancelled=false;if(pauseBtn){pauseBtn.disabled=true;pauseBtn.textContent='Mettre en pause'}if(cancelBtn)cancelBtn.disabled=true}
  };
  renderReports();
