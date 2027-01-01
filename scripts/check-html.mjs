@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.29/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v629/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /VERSION 6.30/, 'The visible application version must match V6.14');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v630/, 'The PWA cache must be renewed for V6.14');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -212,3 +212,8 @@ assert.match(script, /file\.archivePath\|\|''\].join\('::'\)/, 'Queue fingerprin
 assert.doesNotMatch(script, /file\.size>150\*1024\*1024/, 'Large ZIP videos must not be blocked by the old 150 MB queue limit');
 assert.match(script, /archiveVideoSuggestion/, 'ZIP video suggestions must be available during exercise review');
 assert.match(script, /normalizeAssetStem\(String\(v\.archivePath\)\.split\('\/'\)\.pop\(\)\)===stem/, 'Video suggestions must require matching folder and file stem');
+
+assert.match(zipModule, /cancelledCount\+\+/, 'Every remaining ZIP entry must be reported when extraction is cancelled');
+assert.match(zipModule, /status:\x27annulé\x27/, 'Cancelled ZIP entries must have an explicit per-file outcome');
+assert.match(zipModule, /persistedReports=0[\s\S]*flushReports=\(\)=>[\s\S]*saveReports\(allReports\.slice\(persistedReports\)\)/, 'ZIP report rows must be flushed progressively instead of waiting for the whole archive');
+assert.match(zipModule, /await processEntry\(\{status:\x27ignoré\x27/, 'Ignored ZIP entries must be awaited so their report is not lost');
