@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.30/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v630/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /Prépa Physique Studio · V6\.32 ·/, 'The visible application version must match V6.32');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v632/, 'The PWA cache must be renewed for V6.32');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -49,7 +49,7 @@ assert.match(script, /const video=isVideoFile\(file\),sheet=isSheetFile\(file\),
 assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
 
 assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
-assert.match(script, /La vidéo enregistrée ne correspond pas au fichier source/, 'Video blobs must be read back and verified');
+assert.match(script, /La vidéo enregistrée ou son chemin source ne correspondent pas au fichier d’origine/, 'Video blobs and their archive paths must be read back and verified');
 assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
 
 assert.match(script, /async function processAIImportQueue\(\)[\s\S]*async function handleJob\(job\)[\s\S]*catch\(e\)\{errors\+\+;[\s\S]*return\}/, 'A failed per-file processing-state write must not stop later queue items');
