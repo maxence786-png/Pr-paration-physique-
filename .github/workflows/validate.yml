@@ -15,3 +15,4 @@ jobs:
       - run: node scripts/check-html.mjs
       - run: node --check sw.js
       - run: node --check zip-import.js
+      - run: node scripts/test-zip-import.mjs
