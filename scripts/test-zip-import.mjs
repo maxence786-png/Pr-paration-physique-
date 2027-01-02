@@ -23,7 +23,7 @@ function makeZip(items) {
     const plain = Buffer.from(item.data);
     const method = item.method || 0;
     const packed = method === 8 ? deflateRawSync(plain) : plain;
-    const crc = crc32(plain) ^ (item.badCrc ? 1 : 0);
+    const crc = (crc32(plain) ^ (item.badCrc ? 1 : 0)) >>> 0;
     const local = Buffer.alloc(30 + name.length);
     local.writeUInt32LE(0x04034b50, 0);
     local.writeUInt16LE(20, 4);
