@@ -51,6 +51,10 @@ assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
 assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
 assert.match(script, /La vidéo enregistrée ou son chemin source ne correspondent pas au fichier d’origine/, 'Video blobs and their archive paths must be read back and verified');
 assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
+assert.match(script, /async function storeVideoAsset\(file,archivePath=''\)/, 'Video storage must accept the original ZIP path');
+assert.match(script, /blob:file,archivePath:safeArchivePath/, 'Video archive paths must be persisted in IndexedDB with the video blob');
+assert.match(script, /archivePath:String\(r\.archivePath\|\|''\)/, 'Video archive paths must be restored when rebuilding the local catalogue');
+assert.match(script, /storeVideoAsset\(job\.blob,job\.archivePath\|\|''\)/, 'The queue must pass each ZIP video source path to durable storage');
 
 assert.match(script, /async function processAIImportQueue\(\)[\s\S]*async function handleJob\(job\)[\s\S]*catch\(e\)\{errors\+\+;[\s\S]*return\}/, 'A failed per-file processing-state write must not stop later queue items');
 assert.match(script, /Résultat de '\+job\.name\+' non confirmé dans la file/, 'Unconfirmed final queue writes must be reported while preserving recoverability');
