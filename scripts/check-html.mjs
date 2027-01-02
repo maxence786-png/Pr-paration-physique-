@@ -13,8 +13,8 @@ assert.deepEqual(missing, [], 'Some JavaScript element references have no matchi
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 assert.equal(manifest.name, 'Prépa Physique Studio');
 assert(readFileSync('sw.js', 'utf8').includes('addEventListener'));
-assert.match(html, /VERSION 6.30/, 'The visible application version must match V6.14');
-assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v630/, 'The PWA cache must be renewed for V6.14');
+assert.match(html, /Prépa Physique Studio · V6\.32 ·/, 'The visible application version must match V6.32');
+assert.match(readFileSync('sw.js', 'utf8'), /prepa-physique-v632/, 'The PWA cache must be renewed for V6.32');
 assert.match(script, /if\(!await persistPendingAI\(\)\).*Stockage local saturé/s,
   'AI import results must be persisted before the source file is marked done');
 assert.match(script, /if\(!await persistPendingAI\(\)\)\{window\.pendingAIImports=previous;throw Error/,
@@ -49,8 +49,12 @@ assert.match(script, /const video=isVideoFile\(file\),sheet=isSheetFile\(file\),
 assert.match(script, /90000/, 'Gemini calls must have a bounded timeout');
 
 assert.match(script, /blobExpected&&\(!blobSaved\|\|saved\.blob\.size!==job\.blob\.size/, 'Queued source blobs must be verified after IndexedDB writes');
-assert.match(script, /La vidéo enregistrée ne correspond pas au fichier source/, 'Video blobs must be read back and verified');
+assert.match(script, /La vidéo enregistrée ou son chemin source ne correspondent pas au fichier d’origine/, 'Video blobs and their archive paths must be read back and verified');
 assert.match(script, /restauration de la vidéo précédente/i, 'Video storage failure must attempt rollback');
+assert.match(script, /async function storeVideoAsset\(file,archivePath=''\)/, 'Video storage must accept the original ZIP path');
+assert.match(script, /blob:file,archivePath:safeArchivePath/, 'Video archive paths must be persisted in IndexedDB with the video blob');
+assert.match(script, /archivePath:String\(r\.archivePath\|\|''\)/, 'Video archive paths must be restored when rebuilding the local catalogue');
+assert.match(script, /storeVideoAsset\(job\.blob,job\.archivePath\|\|''\)/, 'The queue must pass each ZIP video source path to durable storage');
 
 assert.match(script, /async function processAIImportQueue\(\)[\s\S]*async function handleJob\(job\)[\s\S]*catch\(e\)\{errors\+\+;[\s\S]*return\}/, 'A failed per-file processing-state write must not stop later queue items');
 assert.match(script, /Résultat de '\+job\.name\+' non confirmé dans la file/, 'Unconfirmed final queue writes must be reported while preserving recoverability');
@@ -151,7 +155,7 @@ assert.match(script, /function saveResourceUrl\(\)[\s\S]*if\(!saveDB\(\)\)return
 assert.match(script, /function normalize\(x\)[\s\S]*videoId:e\.videoId\|\|''[\s\S]*videoName:e\.videoName\|\|''/, 'Exercise normalization must preserve local video associations and their display names across reloads');
 assert.match(script, /function editExercise\(id\)[\s\S]*eVideoId:'videoId'/, 'Exercise editing must restore the saved local video selection');
 assert.match(script, /data-video-id=.*?esc\(e\.videoId\)/, 'Exercise cards must retain the local video reference used by the video player');
-assert.match(script, /async function storeVideoAsset\(file\)[\s\S]*check\?\.blob[\s\S]*localStorage\.setItem\(VIDEO_META_KEY/, 'Local video import must verify the stored media blob before publishing its metadata');
+assert.match(script, /async function storeVideoAsset\(file,archivePath=''\)[\s\S]*check\?\.blob[\s\S]*localStorage\.setItem\(VIDEO_META_KEY/, 'Local video import must verify the stored media blob before publishing its metadata');
 
 assert.match(script, /function normalize\(x\)[\s\S]*exerciseIds=new Set\(\)[\s\S]*if\(!id\|\|exerciseIds\.has\(id\)\)id=uid\(\)[\s\S]*exerciseIds\.add\(id\)/, 'Exercise normalization must replace missing or duplicate library IDs so edit/delete actions cannot target multiple exercises');
 
